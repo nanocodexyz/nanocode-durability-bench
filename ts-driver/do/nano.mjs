@@ -154,8 +154,9 @@ export class Obj extends DurableObject {
 		const before = this.state.requests;
 		const id = "turn-" + at;
 		const runtime = this.runtime;
-		const pendingBefore = (await runtime.pending(SCOPE)).length;
+		let pendingBefore = 0;
 		if (body.resume_existing) {
+			pendingBefore = (await runtime.pending(SCOPE)).length;
 			if (pendingBefore === 0) {
 				const metrics = this.memory || !this.meter ? ZERO_METRICS : { ...this.meter.take(), ...this.meter.limits() };
 				return { at, skipped_lost_turn: true, pending_before: 0, requests: 0, wasm_bytes: runtime.memoryBytes, ...metrics };
@@ -180,6 +181,7 @@ export class Obj extends DurableObject {
 	async idle() {
 		if (!this.runtime) throw new Error("not open");
 		const runtime = this.runtime;
+		if (this.config?.snapshots) await runtime.snapshot({ gates: 96 });
 		this.runtime = null;
 		await runtime.dispose();
 		return this.meter.take();
