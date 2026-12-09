@@ -126,7 +126,7 @@ const TOOLS_NEEDLE = Buffer.from('"tools":');
 const NO_STREAM_NEEDLE = Buffer.from('"stream":false');
 
 function startMockServer() {
-  const state = { requests: 0, normalRequests: 0, compactions: 0, round: 0, turn: 0, onFirstRequest: null };
+  const state = { requests: 0, normalRequests: 0, compactions: 0, overflows: 0, maxInputTokens: 0, round: 0, turn: 0, onFirstRequest: null };
   const server = http.createServer((req, res) => {
     let bodyBytes = 0;
     let hasCompactMarker = false;
@@ -160,7 +160,9 @@ function startMockServer() {
         state.onFirstRequest = null;
         cb();
       }
+      if (inputTokens > state.maxInputTokens) state.maxInputTokens = inputTokens;
       if (inputTokens > CONTEXT_WINDOW_TOKENS) {
+        state.overflows++;
         res.writeHead(400, { "content-type": "application/json", "request-id": "req_too_long" });
         res.end(JSON.stringify({
           type: "error",
@@ -405,7 +407,9 @@ try {
       peak_rss_mb: hwm,
       main_to_ready_ms: readyMs,
       model_requests: mock.requests,
-      compactions: mock.compactions > 0 ? mock.compactions : undefined,
+      compactions: mock.compactions,
+      overflows: mock.overflows,
+      max_input_tokens: mock.maxInputTokens,
     }));
   } else if (mode === "resume") {
     if (!spec.persist) throw new Error("resume requires a durable arm");

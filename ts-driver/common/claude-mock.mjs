@@ -98,10 +98,29 @@ export function parseRoundT(bytes) {
 
 let n = 0;
 let INPUT_TOKENS = 0;
+let COMPACTIONS = 0;
+let OVERFLOWS = 0;
+let MAX_INPUT_TOKENS = 0;
+
+export function resetMockStats() {
+  COMPACTIONS = 0;
+  OVERFLOWS = 0;
+  MAX_INPUT_TOKENS = 0;
+}
+
+export function mockStats() {
+  return {
+    compactions: COMPACTIONS,
+    overflows: OVERFLOWS,
+    max_input_tokens: MAX_INPUT_TOKENS,
+  };
+}
 
 function tooLong(bytes) {
   INPUT_TOKENS = Math.ceil(bytes.length / 4);
+  if (INPUT_TOKENS > MAX_INPUT_TOKENS) MAX_INPUT_TOKENS = INPUT_TOKENS;
   if (INPUT_TOKENS <= CONTEXT_WINDOW_TOKENS) return null;
+  OVERFLOWS++;
   const error = { type: "error", error: { type: "invalid_request_error", message: "prompt is too long: " + INPUT_TOKENS + " tokens > " + CONTEXT_WINDOW_TOKENS + " maximum" } };
   return new Response(JSON.stringify(error), { status: 400, headers: { "content-type": "application/json", "request-id": "req_too_long" } });
 }
@@ -110,6 +129,7 @@ function compactResponse(bytes, call) {
   const isServerCompact = hasKeyEdge(bytes, COMPACTION_KEY);
   const isPromptCompact = !isServerCompact && !hasKeyEdge(bytes, TOOLS_KEY);
   if (isServerCompact) {
+    COMPACTIONS++;
     const events = [
       ["message_start", { type: "message_start", message: { id: "msg_w" + call, type: "message", role: "assistant", model: MODEL, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: INPUT_TOKENS, output_tokens: 0 } } }],
       ["content_block_start", { type: "content_block_start", index: 0, content_block: { type: "compaction", content: compactSummary(), signature: "sig_compact" } }],
@@ -122,6 +142,7 @@ function compactResponse(bytes, call) {
     });
   }
   if (isPromptCompact) {
+    COMPACTIONS++;
     const events = [
       ["message_start", { type: "message_start", message: { id: "msg_w" + call, type: "message", role: "assistant", model: MODEL, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: INPUT_TOKENS, output_tokens: 0 } } }],
       ["content_block_start", { type: "content_block_start", index: 0, content_block: { type: "text", text: "" } }],

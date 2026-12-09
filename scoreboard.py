@@ -1152,12 +1152,53 @@ def render_physical_floor(L, wl, arms, table, ns, hp):
         L.append("")
 
 
+def _row_compaction_regime(row, turns):
+    """Classify a Workload W run row at turns >= 1000 as 'compacted', 'uncompacted', or 'unknown'."""
+    if turns < 1000 or row.get("dnf"):
+        return "unknown"
+    comp = row.get("compactions")
+    reqs = row.get("model_requests")
+    rpt = row.get("requests_per_turn")
+    if (isinstance(comp, (int, float)) and comp > 0) or (isinstance(reqs, (int, float)) and reqs > 2 * turns) or (isinstance(rpt, (int, float)) and rpt > 2.0005):
+        return "compacted"
+    if (isinstance(comp, (int, float)) and comp == 0) or (isinstance(reqs, (int, float)) and reqs == 2 * turns) or (isinstance(rpt, (int, float)) and rpt <= 2.0005):
+        return "uncompacted"
+    return "unknown"
+
+
+def check_compaction_parity(by_wl, allow_mixed=False):
+    """Refuse to silently mix compacted (post-#209) and uncompacted (pre-#209) Workload W arms at N >= 1,000."""
+    w_cells = by_wl.get("W") or {}
+    compacted, uncompacted = [], []
+    for (arm, mode, n), rows in sorted(w_cells.items()):
+        if mode != "run" or n < 1000:
+            continue
+        regimes = {_row_compaction_regime(r, n) for r in rows} - {"unknown"}
+        if "compacted" in regimes:
+            compacted.append((arm, n))
+        elif "uncompacted" in regimes:
+            uncompacted.append((arm, n))
+    if compacted and uncompacted:
+        msg = (
+            "scoreboard: COMPACTION REGIME MISMATCH on Workload W (N >= 1,000): "
+            "mixing compacted arms %s with uncompacted arms %s creates artificial O(N) divergence. "
+            "Re-run all arms under the 200K-token auto-compaction spec, or pass --allow-mixed-compaction to override."
+            % (compacted[:8], uncompacted[:8])
+        )
+        if not allow_mixed:
+            print(msg, file=sys.stderr)
+            sys.exit(2)
+        return msg
+    return None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="SCOREBOARD.md")
     ap.add_argument("--note", action="append", default=[])
     ap.add_argument("--json", help="also write the head-to-heads and losses as JSON here")
     ap.add_argument("--turns", help="comma-separated turn counts to include (default: all)")
+    ap.add_argument("--allow-mixed-compaction", action="store_true", help="allow mixing compacted and uncompacted Workload W runs at N >= 1,000 (emits warning)")
     ap.add_argument("--check-baseline", action="append", default=[], help="compare candidate files against baseline wave/JSONL via scripts/check_regressions.py")
     ap.add_argument("--regression-threshold", type=float, default=10.0, help="max allowed regression percent for --check-baseline (default: 10.0)")
     ap.add_argument("--regression-waivers", help="JSON waivers file for --check-baseline (explicit justification required; DNFs cannot be waived)")
@@ -1165,6 +1206,9 @@ def main():
     args = ap.parse_args()
     keep_turns = {int(x) for x in args.turns.split(",") if x.strip()} if args.turns else None
     by_wl = load(args.files, keep_turns=keep_turns)
+    mixed_compaction_warn = check_compaction_parity(by_wl, allow_mixed=args.allow_mixed_compaction)
+    if mixed_compaction_warn:
+        args.note.append("WARNING: " + mixed_compaction_warn)
     wl_order = sorted(by_wl.keys(), key=lambda w: (0 if w == "W" else 1 if w == "compact" else 2, w))
     multi_wl = len(wl_order) > 1
 

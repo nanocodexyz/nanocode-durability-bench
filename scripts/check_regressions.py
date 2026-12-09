@@ -490,6 +490,43 @@ def evaluate(
             continue
         do_flag = is_do_arm(arm, sample_row)
 
+        # Enforce compaction-regime parity on Workload W at N >= 1,000 so uncompacted runs
+        # can never be silently compared against compacted runs.
+        if wl == "W" and turns >= 1000:
+            def _regime(rows_list: list[dict[str, Any]]) -> str:
+                seen = set()
+                for rr in rows_list:
+                    if rr.get("dnf"):
+                        continue
+                    c = rr.get("compactions")
+                    mr = rr.get("model_requests")
+                    rpt = rr.get("requests_per_turn")
+                    if (is_num(c) and float(c) > 0) or (is_num(mr) and float(mr) > 2 * turns) or (is_num(rpt) and float(rpt) > 2.0005):
+                        seen.add("compacted")
+                    elif (is_num(c) and float(c) == 0) or (is_num(mr) and float(mr) == 2 * turns) or (is_num(rpt) and float(rpt) <= 2.0005):
+                        seen.add("uncompacted")
+                if "compacted" in seen and "uncompacted" not in seen:
+                    return "compacted"
+                if "uncompacted" in seen and "compacted" not in seen:
+                    return "uncompacted"
+                return "mixed" if len(seen) > 1 else "unknown"
+
+            b_reg = _regime(base_cells.get((arm, wl, turns, "run"), []))
+            c_reg = _regime(cand_cells.get((arm, wl, turns, "run"), []))
+            if b_reg in ("compacted", "uncompacted") and c_reg in ("compacted", "uncompacted") and b_reg != c_reg:
+                src = str((cand_cells.get((arm, wl, turns, "run")) or [{}])[0].get("_src", ""))
+                report.hard_failures.append(
+                    HardFailure(
+                        "COMPACTION_MISMATCH",
+                        arm,
+                        wl,
+                        "run",
+                        turns,
+                        f"baseline is {b_reg} but candidate is {c_reg} at N={turns}",
+                        src,
+                    )
+                )
+
         for metric, mode, _unit in METRICS:
             b_rows = base_cells.get((arm, wl, turns, mode), [])
             c_rows = cand_cells.get((arm, wl, turns, mode), [])

@@ -7,7 +7,7 @@ import * as Blobs from "nanocode-dist/cloudflare/internal/Blobs.js";
 import * as Checkpoints from "nanocode-dist/cloudflare/internal/Checkpoints.js";
 import * as Sql from "nanocode-dist/cloudflare/Sql.js";
 import wasm from "./nanocode_wasm.wasm";
-import { MODEL, parseRoundT, respond, respondT } from "../common/claude-mock.mjs";
+import { MODEL, mockStats, parseRoundT, resetMockStats, respond, respondT } from "../common/claude-mock.mjs";
 import { createMemBlobs, createMemShard, noopSqlHost } from "../common/mem-shard.mjs";
 import { TOOLS_T, promptText, toolOutput } from "../common/workload.mjs";
 import { promptTextT, toolOutputT, verifyRetentionBytesT } from "../common/workload-t.mjs";
@@ -45,7 +45,9 @@ export class Obj extends DurableObject {
 			this.meter.count(config.count_bytes);
 			this.meter.enforce(config.enforce_2mib === true);
 		}
+		resetMockStats();
 		const state = this.state;
+		state.requests = 0;
 		state.workload = config.workload ?? "W";
 		state.probe = config.probe ?? null;
 		state.expectedTurns = Number(config.expected_turns ?? 0);
@@ -193,11 +195,12 @@ export class Obj extends DurableObject {
 		return { compacted: true, requests: this.state.requests - before, wasm_bytes: this.runtime.memoryBytes, ...metrics };
 	}
 	async stats() {
+		const mock = { ...mockStats(), model_requests: this.state.requests };
 		if (this.memory || !this.meter) {
-			return { database_size: 0, rows: {}, ...ZERO_METRICS };
+			return { database_size: 0, rows: {}, ...ZERO_METRICS, ...mock };
 		}
 		const now = this.meter.take();
-		return { database_size: this.meter.size(), rows: this.meter.tables(), ...now, ...this.meter.limits() };
+		return { database_size: this.meter.size(), rows: this.meter.tables(), ...now, ...this.meter.limits(), ...mock };
 	}
 }
 

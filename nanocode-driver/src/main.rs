@@ -643,6 +643,8 @@ struct Mock {
     requests: AtomicU64,
     turn_requests: AtomicU64,
     compactions: AtomicU64,
+    overflows: AtomicU64,
+    max_input_tokens: AtomicU64,
     tool_calls: AtomicU64,
     body_bytes: AtomicU64,
     id_base: u128,
@@ -693,6 +695,8 @@ impl Mock {
             requests: AtomicU64::new(0),
             turn_requests: AtomicU64::new(0),
             compactions: AtomicU64::new(0),
+            overflows: AtomicU64::new(0),
+            max_input_tokens: AtomicU64::new(0),
             tool_calls: AtomicU64::new(0),
             body_bytes: AtomicU64::new(0),
             id_base: std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |e| e.as_nanos()),
@@ -740,10 +744,21 @@ impl Mock {
         })
     }
 
-    fn reply(&self, mut body: Edges) -> HttpResponse {
+    fn reply_raw(&self, mut body: Edges) -> (u16, &'static str, &'static str, Vec<u8>) {
         let input_tokens = body.len.div_ceil(4);
+        self.max_input_tokens.fetch_max(input_tokens, Ordering::AcqRel);
         if input_tokens > CONTEXT_WINDOW_TOKENS {
-            return too_long(input_tokens);
+            self.overflows.fetch_add(1, Ordering::AcqRel);
+            let err_body = json!({
+                "type": "error",
+                "error": {
+                    "type": "invalid_request_error",
+                    "message": format!("prompt is too long: {input_tokens} tokens > {CONTEXT_WINDOW_TOKENS} maximum")
+                }
+            })
+            .to_string()
+            .into_bytes();
+            return (400, "application/json", "req_too_long", err_body);
         }
         {
             let mut first = self.first.lock().unwrap();
@@ -859,7 +874,22 @@ impl Mock {
                 body_sse.push_str(&self.text_rest);
             }
         }
-        sse(body_sse.into_bytes())
+        (200, "text/event-stream", "req_mock", body_sse.into_bytes())
+    }
+
+    fn reply(&self, body: Edges) -> HttpResponse {
+        let (status, content_type, req_id, bytes) = self.reply_raw(body);
+        if status == 400 {
+            let mut headers = nanocode_http::types::HeaderMap::new();
+            headers.insert(nanocode_http::types::header::CONTENT_TYPE, nanocode_http::types::HeaderValue::from_static(content_type));
+            headers.insert("request-id", nanocode_http::types::HeaderValue::from_static(req_id));
+            return HttpResponse::new(
+                nanocode_http::types::StatusCode::BAD_REQUEST,
+                headers,
+                Box::pin(nanocode_sync::stream::once(async move { Ok(bytes) })),
+            );
+        }
+        sse(bytes)
     }
 
     /// Snapshots Postgres physical page reads (pg_statio_user_tables and pg_stat_database) once per
@@ -904,28 +934,7 @@ fn sse(body: Vec<u8>) -> HttpResponse {
     )
 }
 
-fn too_long(input_tokens: u64) -> HttpResponse {
-    let mut headers = nanocode_http::types::HeaderMap::new();
-    headers.insert(
-        nanocode_http::types::header::CONTENT_TYPE,
-        nanocode_http::types::HeaderValue::from_static("application/json"),
-    );
-    headers.insert("request-id", nanocode_http::types::HeaderValue::from_static("req_too_long"));
-    let body = json!({
-        "type": "error",
-        "error": {
-            "type": "invalid_request_error",
-            "message": format!("prompt is too long: {input_tokens} tokens > {CONTEXT_WINDOW_TOKENS} maximum")
-        }
-    })
-    .to_string()
-    .into_bytes();
-    HttpResponse::new(
-        nanocode_http::types::StatusCode::BAD_REQUEST,
-        headers,
-        Box::pin(nanocode_sync::stream::once(async move { Ok(body) })),
-    )
-}
+
 
 /// Reads a streamed request body chunk by chunk, as a network sender writes it, so the mock holds no copy of it.
 impl HttpTransport for InProc {
@@ -1203,7 +1212,127 @@ fn policy() -> Res<Policy> {
     })
 }
 
+fn bench_transport_mode() -> &'static str {
+    static MODE: OnceLock<&'static str> = OnceLock::new();
+    MODE.get_or_init(|| match std::env::var("BENCH_TRANSPORT").ok().as_deref() {
+        Some("loopback") => "loopback",
+        _ => "inproc",
+    })
+}
+
+fn spawn_loopback_server(mock: Arc<Mock>) -> Res<u16> {
+    use std::io::{BufRead, BufReader, Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").map_err(|e| format!("bind loopback: {e}"))?;
+    let port = listener.local_addr().map_err(|e| format!("local_addr: {e}"))?.port();
+    std::thread::spawn(move || {
+        for stream in listener.incoming().flatten() {
+            let _ = stream.set_nodelay(true);
+            let mock = Arc::clone(&mock);
+            std::thread::spawn(move || {
+                let Ok(mut writer) = stream.try_clone() else { return };
+                let mut reader = BufReader::new(stream);
+                loop {
+                    let mut req_line = String::new();
+                    match reader.read_line(&mut req_line) {
+                        Ok(0) | Err(_) => break,
+                        Ok(_) => {}
+                    }
+                    let mut content_length: Option<usize> = None;
+                    let mut chunked = false;
+                    loop {
+                        let mut h = String::new();
+                        match reader.read_line(&mut h) {
+                            Ok(0) | Err(_) => return,
+                            Ok(_) => {}
+                        }
+                        let trimmed = h.trim();
+                        if trimmed.is_empty() {
+                            break;
+                        }
+                        if let Some((k, v)) = trimmed.split_once(':') {
+                            let kl = k.trim().to_ascii_lowercase();
+                            let vl = v.trim();
+                            if kl == "content-length" {
+                                content_length = vl.parse::<usize>().ok();
+                            } else if kl == "transfer-encoding" && vl.to_ascii_lowercase().contains("chunked") {
+                                chunked = true;
+                            }
+                        }
+                    }
+                    let mut edges = Edges::of(&[]);
+                    let capture = mock.capture_first_body.swap(false, Ordering::AcqRel);
+                    let mut full = capture.then(Vec::new);
+                    let mut buf = [0u8; 65536];
+                    if chunked {
+                        loop {
+                            let mut sz_line = String::new();
+                            if reader.read_line(&mut sz_line).unwrap_or(0) == 0 {
+                                return;
+                            }
+                            let sz_hex = sz_line.trim().split(';').next().unwrap_or("");
+                            let Ok(mut rem) = usize::from_str_radix(sz_hex, 16) else { return };
+                            if rem == 0 {
+                                let mut trailer = String::new();
+                                while reader.read_line(&mut trailer).unwrap_or(0) > 0 {
+                                    if trailer.trim().is_empty() { break; }
+                                    trailer.clear();
+                                }
+                                break;
+                            }
+                            while rem > 0 {
+                                let want = rem.min(buf.len());
+                                if reader.read_exact(&mut buf[..want]).is_err() {
+                                    return;
+                                }
+                                edges.push(&buf[..want]);
+                                if let Some(ref mut v) = full {
+                                    v.extend_from_slice(&buf[..want]);
+                                }
+                                rem -= want;
+                            }
+                            let mut crlf = [0u8; 2];
+                            if reader.read_exact(&mut crlf).is_err() {
+                                return;
+                            }
+                        }
+                    } else if let Some(mut rem) = content_length {
+                        while rem > 0 {
+                            let want = rem.min(buf.len());
+                            if reader.read_exact(&mut buf[..want]).is_err() {
+                                return;
+                            }
+                            edges.push(&buf[..want]);
+                            if let Some(ref mut v) = full {
+                                v.extend_from_slice(&buf[..want]);
+                            }
+                            rem -= want;
+                        }
+                    }
+                    if let Some(v) = full {
+                        *mock.captured_body.lock().unwrap() = Some(v);
+                    }
+                    let (status, content_type, req_id, body) = mock.reply_raw(edges);
+                    let reason = if status == 200 { "OK" } else { "Bad Request" };
+                    let head = format!(
+                        "HTTP/1.1 {status} {reason}\r\nContent-Type: {content_type}\r\nrequest-id: {req_id}\r\nContent-Length: {}\r\nConnection: keep-alive\r\n\r\n",
+                        body.len()
+                    );
+                    if writer.write_all(head.as_bytes()).is_err() || writer.write_all(&body).is_err() || writer.flush().is_err() {
+                        break;
+                    }
+                }
+            });
+        }
+    });
+    Ok(port)
+}
+
 fn client(mock: &Arc<Mock>) -> Res<ClaudeClient> {
+    if bench_transport_mode() == "loopback" {
+        let port = spawn_loopback_server(Arc::clone(mock))?;
+        return ClaudeClient::messages_api(&format!("http://127.0.0.1:{port}/v1"), "sk-mock", TIMEOUT, TIMEOUT)
+            .map_err(|e| e.to_string());
+    }
     Ok(ClaudeClient::messages_api("http://model.mock/v1", "sk-mock", TIMEOUT, TIMEOUT)
         .map_err(|e| e.to_string())?
         .with_transport(InProc(Arc::clone(mock))))
@@ -1718,6 +1847,9 @@ async fn run_mode(args: &Args) -> Res<Value> {
     out.insert("main_to_ready_ms".into(), json!(r3(ready_ms)));
     out.insert("first_turn_ms".into(), json!(r3(times.first().copied().unwrap_or(0.0))));
     out.insert("model_requests".into(), json!(requests));
+    out.insert("overflows".into(), json!(mock.overflows.load(Ordering::Acquire)));
+    out.insert("max_input_tokens".into(), json!(mock.max_input_tokens.load(Ordering::Acquire)));
+    out.insert("transport".into(), json!(bench_transport_mode()));
     out.insert("request_body_bytes".into(), json!(mock.body_bytes.load(Ordering::Acquire)));
     out.insert("tool_calls".into(), json!(tool_calls));
     out.insert("store_close".into(), json!(closed));

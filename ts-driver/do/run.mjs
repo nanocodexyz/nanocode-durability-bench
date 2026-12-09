@@ -451,8 +451,9 @@ async function runTurns({ fsync }) {
 	heap?.close();
 	await stop(server);
 	const sorted = [...times].sort((a, b) => a - b);
-	const rawPayload = WORKLOAD === "T" ? rawToolBytesT(completedCount) : rawPayloadBytes(turns, compactionsRun);
-	const semanticPayload = WORKLOAD === "T" ? semanticPayloadBytesT(completedCount) : semanticPayloadBytes(turns, compactionsRun);
+	const totalCompactions = Math.max(compactionsRun, Number(stats.compactions ?? 0));
+	const rawPayload = WORKLOAD === "T" ? rawToolBytesT(completedCount) : rawPayloadBytes(turns, totalCompactions);
+	const semanticPayload = WORKLOAD === "T" ? semanticPayloadBytesT(completedCount) : semanticPayloadBytes(turns, totalCompactions);
 	const out = {
 		...identity(),
 		...(completedCount > 0 ? {
@@ -461,6 +462,7 @@ async function runTurns({ fsync }) {
 			turn_ms_p99: r3(pct(sorted, 0.99)),
 		} : {}),
 		loop_s: r3(loop / 1000),
+		model_requests: Number(stats.model_requests ?? sums.requests),
 		requests_per_turn: r3(sums.requests / completedTurns),
 		rows_written: MEM ? 0 : sums.rows_written + (opened.rows_written ?? 0),
 		rows_read: MEM ? 0 : sums.rows_read + (opened.rows_read ?? 0),
@@ -485,7 +487,10 @@ async function runTurns({ fsync }) {
 			raw_payload_bytes: rawPayload,
 		}),
 		semantic_payload_bytes: semanticPayload,
-		...(WORKLOAD === "compact" || compactionsRun > 0 ? { compactions: compactionsRun, compaction_ms_total: r3(compactionMsTotal) } : {}),
+		compactions: totalCompactions,
+		...(stats.overflows !== undefined ? { overflows: Number(stats.overflows) } : {}),
+		...(stats.max_input_tokens !== undefined ? { max_input_tokens: Number(stats.max_input_tokens) } : {}),
+		...(WORKLOAD === "compact" || compactionsRun > 0 ? { compaction_ms_total: r3(compactionMsTotal) } : {}),
 	};
 	out.process_cpu_ms_per_turn = r3((p2.cpu_ms - p1.cpu_ms) / completedTurns);
 	if (!fsync) {
