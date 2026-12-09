@@ -32,6 +32,8 @@ async function bundleOne(entryFile, outDir) {
 	}
 	copyFileSync(join(dist, process.env.GATES_WASM ?? "nanocode_wasm_gates.wasm"), join(outDir, "nanocode_wasm.wasm"));
 	modules.push('(name = "nanocode_wasm.wasm", wasm = embed "nanocode_wasm.wasm")');
+	copyFileSync(join(dist, process.env.RESUME_WASM ?? "nanocode_resume.wasm"), join(outDir, "nanocode_resume.wasm"));
+	modules.push('(name = "nanocode_resume.wasm", wasm = embed "nanocode_resume.wasm")');
 	writeFileSync(join(outDir, "modules.json"), JSON.stringify(modules));
 	writeFileSync(join(outDir, "pins.json"), JSON.stringify({ version, workerd_bin: workerd }));
 	console.error("bundled", modules.length, "modules into", outDir);

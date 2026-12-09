@@ -7,6 +7,7 @@ import * as Blobs from "nanocode-dist/cloudflare/internal/Blobs.js";
 import * as Checkpoints from "nanocode-dist/cloudflare/internal/Checkpoints.js";
 import * as Sql from "nanocode-dist/cloudflare/Sql.js";
 import wasm from "./nanocode_wasm.wasm";
+import resumeWasm from "./nanocode_resume.wasm";
 import { MODEL, parseRoundT, respond, respondT } from "../common/claude-mock.mjs";
 import { createMemBlobs, createMemShard, noopSqlHost } from "../common/mem-shard.mjs";
 import { TOOLS_T, promptText, toolOutput } from "../common/workload.mjs";
@@ -125,6 +126,7 @@ export class Obj extends DurableObject {
 				memory_budget: Sql.valueLimitBytes,
 				published() {},
 				resume: true,
+				resume_module: resumeWasm,
 				wake() {},
 			});
 		}

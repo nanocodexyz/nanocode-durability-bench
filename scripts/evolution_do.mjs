@@ -130,7 +130,7 @@ async function buildEvolutionBundle() {
   const { build } = await import(rolldownPath);
   await build({
     input: entry,
-    external: ["cloudflare:workers", "./nanocode_wasm.wasm"],
+    external: ["cloudflare:workers", "./nanocode_wasm.wasm", "./nanocode_resume.wasm"],
     resolve: { alias: { "nanocode-dist": DIST_DIR } },
     output: { file: join(bundleDir, "nano.js"), format: "esm", codeSplitting: false },
   });
@@ -138,6 +138,7 @@ async function buildEvolutionBundle() {
     ? join(DIST_DIR, "nanocode_wasm_gates.wasm")
     : join(DIST_DIR, "nanocode_wasm.wasm");
   cpSync(wasmSrc, join(bundleDir, "nanocode_wasm.wasm"));
+  cpSync(join(DIST_DIR, "nanocode_resume.wasm"), join(bundleDir, "nanocode_resume.wasm"));
   return bundleDir;
 }
 
@@ -159,6 +160,7 @@ const worker :Workerd.Worker = (
   modules = [
     (name = "nano.js", esModule = embed "../bundle/nano.js"),
     (name = "nanocode_wasm.wasm", wasm = embed "../bundle/nanocode_wasm.wasm"),
+    (name = "nanocode_resume.wasm", wasm = embed "../bundle/nanocode_resume.wasm"),
   ],
   compatibilityDate = "2026-01-20",
   durableObjectNamespaces = [(className = "Obj", uniqueKey = "ndb-evo", enableSql = true)],
