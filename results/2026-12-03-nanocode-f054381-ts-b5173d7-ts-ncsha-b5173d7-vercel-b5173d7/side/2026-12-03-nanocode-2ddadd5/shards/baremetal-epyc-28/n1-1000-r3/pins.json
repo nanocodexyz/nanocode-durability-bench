@@ -1,0 +1,31 @@
+{
+ "bench_sha": "88a2a0b8",
+ "command": "./bench.sh --drivers nanocode-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/n1-1000-r3",
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-28",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-03T12:13:24+00:00",
+ "drivers": {
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "2ddadd5c94142400ed69710ebb28efc1aee7a3ff",
+   "nanocode": "2ddadd5c94142400ed69710ebb28efc1aee7a3ff",
+   "nanocode_ref": "2ddadd5c94142400ed69710ebb28efc1aee7a3ff",
+   "bench": "88a2a0b",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

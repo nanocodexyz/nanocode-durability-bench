@@ -1,0 +1,7 @@
+{
+  "hostname": "aws-epyc-01",
+  "kernel": "7.0.0-1021-aws",
+  "cpu": "AMD EPYC 7R13 48-Core Processor",
+  "cpus": 192,
+  "mem_gib": 376.1
+}

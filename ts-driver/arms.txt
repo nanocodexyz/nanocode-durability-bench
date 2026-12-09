@@ -1,0 +1,6 @@
+# arm harness backend layout guarantee modes max_turns
+ts-do-mem nanocode memory gatelog none run,idle,start 10000
+ts-do-gatelog nanocode do gatelog strict run,resume,fsync,idle,start 10000
+ts-vercel-mem nanocode memory gatelog none run,idle,start 6400
+ts-vercel-journal nanocode vercel journal process run,resume,fsync,idle,start 1000
+ts-vercel-gatelog nanocode vercel gatelog process run,resume,fsync,idle,start 6400

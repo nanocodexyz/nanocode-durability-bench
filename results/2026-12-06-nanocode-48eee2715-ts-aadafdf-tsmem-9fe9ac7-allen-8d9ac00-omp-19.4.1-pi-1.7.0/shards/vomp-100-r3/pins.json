@@ -1,0 +1,35 @@
+{
+ "bench_sha": "c9832f73173aab71725921f11f9d0b1c1c659939",
+ "command": "./bench.sh --no-setup --no-build --drivers vercel-driver --arms vercel-omp-pg --turns 1,100 --repeats 3 --out /home/ubuntu/out/vomp-100-r3",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-03",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-06T18:11:22+00:00",
+ "drivers": {
+  "vercel-driver": {
+   "driver": "vercel-driver",
+   "harness": "nanocode",
+   "version": "nanocode-ts@aadafdf35d54+sdk@48eee27151c6",
+   "nanocode_ts": "aadafdf35d54a0eb0e1a0141584a83eef90e3cbb",
+   "nanocode_sdk": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-aadafdf35d54-sdk-pinned/nanocode-ts",
+   "pi_durable": "1.7.0",
+   "durable_harness_pi": "0.0.1-beta.6",
+   "world_local_pi": "5.1.2",
+   "node": "v24.23.0"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

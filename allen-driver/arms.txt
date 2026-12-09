@@ -1,0 +1,4 @@
+# arm harness backend layout guarantee modes max_turns
+allen-mem allen memory memory none run,idle,start 6400
+allen-sqlite-tmpfs allen memory allen_store-tmpfs none run 6400
+allen-sqlite-strict allen sqlite allen_store strict run,resume,fsync,idle,start 6400

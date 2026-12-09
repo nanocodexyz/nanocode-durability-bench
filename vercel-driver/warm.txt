@@ -1,0 +1,12 @@
+/opt/node/bin/node
+/usr/local/bin/node
+nanocode/*.ts
+pi/*.ts
+*.ts
+pi/node_modules/**
+/var/tmp/ndb/src/ts-*/nanocode-ts/dist/**
+/var/tmp/ndb/src/ts-*/nanocode-ts/node_modules/**
+fx/*.ts
+fx/node_modules/**
+omp/*.ts
+omp/node_modules/**

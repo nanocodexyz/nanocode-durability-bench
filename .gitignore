@@ -1,0 +1,10 @@
+.src/
+__pycache__/
+claude-code-driver/node_modules/
+codex-driver/node_modules/
+claude-code-driver/bin/
+codex-driver/bin/
+workload-t/wt_emit
+workload-t/__pycache__/
+pi-driver/node_modules/
+ts-driver/do/node_modules/

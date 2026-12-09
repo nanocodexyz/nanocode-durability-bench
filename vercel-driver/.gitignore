@@ -1,0 +1,5 @@
+node_modules/
+.ndb-nanocode-ts
+omp/.bun-transpiler-cache/
+omp/.warm.home/
+.pi-patched/

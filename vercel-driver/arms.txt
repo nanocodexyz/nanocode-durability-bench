@@ -1,0 +1,5 @@
+# arm harness backend layout guarantee modes max_turns   (SPEC wrapper over nc.ts / pi.ts; world-local renames, never fsyncs)
+vercel-nc-gatelog nanocode vercel gatelog process run,resume,fsync 6400
+vercel-pi pi-durable vercel world-local process run,resume,fsync 100
+vercel-fx fx vercel world-local process run,resume,fsync 100
+vercel-omp-pg omp vercel-postgres sql-session-row strict run,resume 1000

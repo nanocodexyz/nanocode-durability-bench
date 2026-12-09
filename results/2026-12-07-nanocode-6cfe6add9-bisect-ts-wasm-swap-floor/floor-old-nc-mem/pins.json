@@ -1,0 +1,22 @@
+{
+ "bench_sha": "unknown",
+ "command": "./bench.sh --drivers nanocode-driver --arms nc-mem --turns 1000,6400 --repeats 3 --modes run --no-setup --no-build --out /home/ubuntu/oldmem-run --work /var/tmp/ndb/work-oldmem",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-07",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-07T01:58:26+00:00",
+ "drivers": {},
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

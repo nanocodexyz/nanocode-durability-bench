@@ -1,0 +1,20 @@
+{
+ "bench_sha": "32b9d83243d464fdd7c6a4aeb08612aeac3c7850",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,pi-driver,allen-driver --arms nc-gatelog-pg-strict,nc-gatelog-pg-process,nc-mem,pi-do,pi-sqlite-process,allen-sqlite-strict --turns 1,100,1000,6400 --repeats 5 --modes run,fsync --timeout 1200",
+ "host": {
+  "cpu": "AMD EPYC 4245P 6-Core Processor",
+  "vcpus": 12,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-01",
+  "mem_gib": 46.2
+ },
+ "date": "2026-12-03T17:03:48+00:00",
+ "drivers": {},
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

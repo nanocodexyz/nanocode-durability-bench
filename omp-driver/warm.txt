@@ -1,0 +1,6 @@
+/usr/local/bin/bun
+/home/*/.bun/bin/bun
+drive.ts
+*.mjs
+node_modules/**
+.bun-transpiler-cache/**

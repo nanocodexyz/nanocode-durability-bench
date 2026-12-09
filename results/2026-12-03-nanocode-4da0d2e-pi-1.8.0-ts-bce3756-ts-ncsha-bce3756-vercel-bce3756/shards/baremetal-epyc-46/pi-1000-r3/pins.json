@@ -1,0 +1,32 @@
+{
+ "bench_sha": "414a12a",
+ "command": "./bench.sh --no-setup --drivers pi-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/pi-1000-r3",
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-46",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-03T14:22:18+00:00",
+ "drivers": {
+  "pi-driver": {
+   "harness": "pi-durable",
+   "version": "1.8.0",
+   "pi-ai": "1.8.0",
+   "chord": "1.8.0",
+   "pi-schema": "1.8.0",
+   "workerd": "1.20261201.1",
+   "rolldown": "1.2.15",
+   "node": "v24.23.0",
+   "sqlite": "3.54.1"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

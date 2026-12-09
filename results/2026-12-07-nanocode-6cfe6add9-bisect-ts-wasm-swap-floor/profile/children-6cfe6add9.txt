@@ -1,0 +1,524 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+# comm: prof-6cfe6add9
+#
+# Total Lost Samples: 13
+#
+# Samples: 21K of event 'cycles:P'
+# Event count (approx.): 16134740846
+#
+# Children      Self  Shared Object              Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         
+# ........  ........  .........................  ........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+#
+    45.54%     0.00%  prof-6cfe6add9             [.] _RNvCs3S1mIYxvfQW_15nanocode_driver4main
+    35.51%     0.01%  prof-6cfe6add9             [.] _RNvXs9_NtCshcNlLoftBQE_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs1ioH1c2YksW_18nanocode_code_mode
+    24.98%     0.77%  [kernel.kallsyms]          [k] asm_exc_page_fault
+    23.44%     0.09%  [kernel.kallsyms]          [k] entry_SYSCALL_64_after_hwframe
+    23.30%     0.11%  [kernel.kallsyms]          [k] do_syscall_64
+    23.24%     0.00%  [unknown]                  [k] 0xffffffffffffffff
+    23.16%     0.52%  [kernel.kallsyms]          [k] exc_page_fault
+    22.78%     0.08%  [kernel.kallsyms]          [k] x64_sys_call
+    22.09%     0.01%  prof-6cfe6add9             [.] _RINvMs0_Csd4dbT45Vwx2_21nanocode_store_sqliteNtB6_8RowBatch9visit_allNCNCNvXs2_B6_NtB6_6SqliteNtNtCs85D4Q46IEPg_24nanocode_durability_core3sql3Sql6streams_00EB6_
+    20.57%     0.00%  prof-6cfe6add9             [.] _RNCNvMs0_NtCse8sqsuodyf7_16nanocode_gatelog6sqliteINtNtB9_3sql8SqlGatesINtCs3S1mIYxvfQW_15nanocode_driver7CountedNtCsd4dbT45Vwx2_21nanocode_store_sqlite6SqliteEE13batch_settled0B1a_
+    20.27%     0.71%  [kernel.kallsyms]          [k] do_user_addr_fault
+    18.98%     0.00%  prof-6cfe6add9             [.] _RNCNvXs3_NtCse8sqsuodyf7_16nanocode_gatelog3sqlINtB7_8SqlGatesINtCs3S1mIYxvfQW_15nanocode_driver7CountedNtCsd4dbT45Vwx2_21nanocode_store_sqlite6SqliteEENtNtB9_5store9GateStore9open_live0B11_
+    18.07%     0.68%  [kernel.kallsyms]          [k] handle_mm_fault
+    16.26%     1.03%  [kernel.kallsyms]          [k] __handle_mm_fault
+    15.76%     0.01%  prof-6cfe6add9             [.] _RNCNvXs2_Cs3S1mIYxvfQW_15nanocode_driverINtB7_7CountedNtCsd4dbT45Vwx2_21nanocode_store_sqlite6SqliteENtNtCs85D4Q46IEPg_24nanocode_durability_core3sql3Sql6stream0B7_
+    15.76%     0.00%  prof-6cfe6add9             [.] _RNvXsm_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_6ResumeNtNtB7_5store8LiveSink4gate
+    15.31%     0.51%  [kernel.kallsyms]          [k] handle_pte_fault
+    15.27%     0.00%  prof-6cfe6add9             [.] _RNvXs9_NtCshcNlLoftBQE_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs1ioH1c2YksW_18nanocode_code_mode
+    15.13%     0.06%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext5apply
+    14.15%     0.10%  libc.so.6                  [.] __munmap
+    14.14%     0.00%  prof-6cfe6add9             [.] _RINvNtNtCs6dJFaLZZr4u_3std3sys9backtrace28___rust_begin_short_backtraceFENtNtB6_7process8ExitCodeB19_ECs3S1mIYxvfQW_15nanocode_driver
+    13.73%     0.00%  prof-6cfe6add9             [.] _RNvXs_NtCs85D4Q46IEPg_24nanocode_durability_core3sqlNCNCNvMs0_NtCse8sqsuodyf7_16nanocode_gatelog6sqliteINtNtB10_3sql8SqlGatesINtCs3S1mIYxvfQW_15nanocode_driver7CountedNtCsd4dbT45Vwx2_21nanocode_store_sqlite6SqliteEE16open_live_sqlite00NtB4_7SqlSink3rowB22_
+    13.45%     0.03%  [kernel.kallsyms]          [k] __x64_sys_munmap
+    13.40%     0.11%  [kernel.kallsyms]          [k] __vm_munmap
+    13.39%     0.00%  prof-6cfe6add9             [.] _RNCNvXs2_Csd4dbT45Vwx2_21nanocode_store_sqliteNtB7_6SqliteNtNtCs85D4Q46IEPg_24nanocode_durability_core3sql3Sql6streams_0B7_
+    13.36%     0.11%  [kernel.kallsyms]          [k] do_vmi_munmap
+    13.11%     0.50%  [kernel.kallsyms]          [k] do_vmi_align_munmap
+    12.78%     1.55%  [kernel.kallsyms]          [k] do_anonymous_page
+    12.64%     0.00%  prof-6cfe6add9             [.] _RNCNvMs0_NtCse8sqsuodyf7_16nanocode_gatelog6sqliteINtNtB9_3sql8SqlGatesINtCs3S1mIYxvfQW_15nanocode_driver7CountedNtCsd4dbT45Vwx2_21nanocode_store_sqlite6SqliteEE5batch0B1a_
+    12.61%     0.01%  prof-6cfe6add9             [.] _RNvXs1_Cs3S1mIYxvfQW_15nanocode_driverNtB5_9CountSinkNtNtCs85D4Q46IEPg_24nanocode_durability_core3sql7SqlSink3row
+    12.45%     0.01%  prof-6cfe6add9             [.] _RNCNvMs3_NtCsjmBgNFJJMXe_14nanocode_gates5factsNtB7_11GateFactLog8replayed0B9_
+    11.82%     0.01%  prof-6cfe6add9             [.] _RNCNvMs3_NtCsjmBgNFJJMXe_14nanocode_gates6writerNtB7_11GateSession10open_inner0B9_
+    11.03%     0.02%  prof-6cfe6add9             [.] _RNvMs_NtCshcNlLoftBQE_17nanocode_executor7runtimeNtB4_6Shared9run_queue
+    10.98%     0.01%  prof-6cfe6add9             [.] _RNCNvMsh_CsahZyPpiFIIS_13nanocode_syncINtB7_5ActorNtNtCsjmBgNFJJMXe_14nanocode_gates6writer11GateSessionE5serve0BQ_
+    10.95%     0.00%  prof-6cfe6add9             [.] {async_block#1} (inlined)
+    10.05%     0.01%  prof-6cfe6add9             [.] main
+     9.32%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_store_sqlite::Sqlite> (inlined)
+     9.31%     1.03%  prof-6cfe6add9             [.] _RNvMs8_NtNtCse8sqsuodyf7_16nanocode_gatelog4live8sectionsNtB7_11LiveContext18sections_streaming
+     9.22%     0.55%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet7compact
+     8.75%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_gates::writer::GateSession> (inlined)
+     8.14%     0.00%  libc.so.6                  [.] __libc_start_main
+     8.02%     0.00%  prof-6cfe6add9             [.] _start
+     7.95%     0.00%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog10dictionary16decompress_bytes
+     7.72%     0.00%  prof-6cfe6add9             [.] _RNCNvMs3_NtCsjmBgNFJJMXe_14nanocode_gates6writerNtB7_11GateSession10open_inner0B9_
+     7.53%     0.14%  [kernel.kallsyms]          [k] unmap_region
+     7.52%     3.86%  prof-6cfe6add9             [.] _RNvMs1_NtCshlGPftTHIEo_13nanocode_zstd6encodeNtB5_7Encoder5block
+     6.80%     0.00%  prof-6cfe6add9             [.] call_once<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>, ()> (inlined)
+     6.69%     0.00%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext6settle
+     6.44%     0.00%  prof-6cfe6add9             [.] _RNvXs0_NtNtCse8sqsuodyf7_16nanocode_gatelog5spill6nativeNtB5_19NativeExternalStoreNtNtCsahZyPpiFIIS_13nanocode_sync8external13ExternalStore3put
+     6.38%     2.90%  prof-6cfe6add9             [.] _RINvNtNtNtNtCsiNekjdl96nZ_4core5slice4sort8unstable9quicksort9quicksortAhj10_NvYB17_NtNtBa_3cmp10PartialOrd2ltECse8sqsuodyf7_16nanocode_gatelog
+     6.34%     0.00%  prof-6cfe6add9             [.] _RNCNCNCNvMNtCsjmBgNFJJMXe_14nanocode_gates4taskNtB8_8GateTask9tool_uses000Ba_
+     6.15%     0.00%  prof-6cfe6add9             [.] _RNvNtCshlGPftTHIEo_13nanocode_zstd6encode15compress_joined
+     6.15%     0.00%  prof-6cfe6add9             [.] row<nanocode_gatelog::sqlite::{impl#2}::open_live_sqlite::{async_fn#0}::{closure_env#0}<nanocode_driver::Counted<nanocode_store_sqlite::Sqlite>>> (inlined)
+     5.98%     0.00%  prof-6cfe6add9             [.] _RNvXsm_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_6ResumeNtNtB7_5store8LiveSink4gate
+     5.89%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_driver::Counted<nanocode_store_sqlite::Sqlite>> (inlined)
+     5.67%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     5.53%     0.04%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext6settle
+     5.38%     0.27%  [kernel.kallsyms]          [k] __split_vma
+     5.31%     0.00%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog10dictionary8compress
+     5.21%     0.00%  prof-6cfe6add9             [.] run<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>> (inlined)
+     5.09%     0.00%  prof-6cfe6add9             [.] _RNCNCNCNvMNtCsjmBgNFJJMXe_14nanocode_gates4taskNtB8_8GateTask15snapshot_budget000Ba_
+     5.07%     0.02%  prof-6cfe6add9             [.] _RNvNtCshlGPftTHIEo_13nanocode_zstd6encode15compress_joined
+     4.94%     0.00%  prof-6cfe6add9             [.] _RNCNCINvMsh_CsahZyPpiFIIS_13nanocode_syncINtBa_5ActorNtNtCsjmBgNFJJMXe_14nanocode_gates6writer11GateSessionE3runINtNtCsiNekjdl96nZ_4core6result6ResultINtNtB1R_6option6OptionyENtBR_10GatesErrorENCNCNvMNtBT_4taskNtB3c_8GateTask15snapshot_budget00E00BT_
+     4.89%     0.04%  prof-6cfe6add9             [.] _RNvXs0_NtNtCse8sqsuodyf7_16nanocode_gatelog5spill6nativeNtB5_19NativeExternalStoreNtNtCsahZyPpiFIIS_13nanocode_sync8external13ExternalStore3get
+     4.74%     0.00%  prof-6cfe6add9             [.] and_then<nanocode_gatelog::wire::Decoded, nanocode_gatelog::live::LiveError, (), nanocode_gatelog::live::{impl#24}::gate::{closure_env#0}> (inlined)
+     4.67%     0.00%  prof-6cfe6add9             [.] _RNvXs_NtCs85D4Q46IEPg_24nanocode_durability_core3sqlNCNCNvMs0_NtCse8sqsuodyf7_16nanocode_gatelog6sqliteINtNtB10_3sql8SqlGatesINtCs3S1mIYxvfQW_15nanocode_driver7CountedNtCsd4dbT45Vwx2_21nanocode_store_sqlite6SqliteEE16open_live_sqlite00NtB4_7SqlSink3rowB22_
+     4.57%     0.01%  prof-6cfe6add9             [.] _RNvXs2_NtCsahZyPpiFIIS_13nanocode_sync6futureINtB5_6SelectINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputINtNtBZ_6result6ResultbNtNtCsjmBgNFJJMXe_14nanocode_gates6writer10GatesErrorENtNtBZ_6marker4SendEL_EEIBV_IB1r_NCNvMs0_NtB7_7oneshotINtB4w_6SenderB2C_E6closed0EEEB20_4pollB33_
+     4.51%     0.00%  prof-6cfe6add9             [.] apply (inlined)
+     4.50%     0.08%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog10dictionary8compress
+     4.24%     0.00%  prof-6cfe6add9             [.] {async_fn#0}<nanocode_driver::Counted<nanocode_store_sqlite::Sqlite>> (inlined)
+     4.21%     0.00%  prof-6cfe6add9             [.] call_once<core::task::poll::Poll<()>, nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>> (inlined)
+     4.16%     3.15%  [kernel.kallsyms]          [k] __irqentry_text_end
+     4.11%     0.13%  [kernel.kallsyms]          [k] alloc_anon_folio
+     4.07%     0.02%  prof-6cfe6add9             [.] _RNvXsm_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_6ResumeNtNtB7_5store8LiveSink10gate_plain
+     4.07%     0.31%  [kernel.kallsyms]          [k] alloc_pages_mpol
+     4.05%     0.31%  [kernel.kallsyms]          [k] vma_alloc_folio
+     3.79%     0.14%  prof-6cfe6add9             [.] _RNvNtNtCshakWeSdl9gN_12nanocode_sys5alloc7segment19large_allocate_with
+     3.78%     0.07%  [kernel.kallsyms]          [k] tlb_finish_mmu
+     3.78%     0.00%  prof-6cfe6add9             [.] do_call<core::panic::unwind_safe::AssertUnwindSafe<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>>, core::task::poll::Poll<()>> (inlined)
+     3.69%     0.55%  [kernel.kallsyms]          [k] __alloc_pages
+     3.63%     1.83%  prof-6cfe6add9             [.] _RNvMs0_NtCshlGPftTHIEo_13nanocode_zstd9streamingNtB5_16StreamingDecoder7process
+     3.47%     0.87%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4wire14decode_entries
+     3.40%     0.00%  prof-6cfe6add9             [.] catch_unwind<core::task::poll::Poll<()>, core::panic::unwind_safe::AssertUnwindSafe<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>>> (inlined)
+     3.38%     0.01%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog10dictionary16decompress_bytes
+     3.38%     0.00%  prof-6cfe6add9             [.] _RNCNCINvMsh_CsahZyPpiFIIS_13nanocode_syncINtBa_5ActorNtNtCsjmBgNFJJMXe_14nanocode_gates6writer11GateSessionE3runINtNtCsiNekjdl96nZ_4core6result6ResultuNtBR_10GatesErrorENCNCNvMNtBT_4taskNtB2O_8GateTask9tool_uses00E00BT_
+     3.10%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_gates::writer::GateSession, core::result::Result<core::option::Option<u64>, nanocode_gates::writer::GatesError>, nanocode_gates::task::{impl#0}::snapshot_budget::{async_fn#0}::{closure_env#0}> (inlined)
+     2.97%     0.00%  prof-6cfe6add9             [.] catch_unwind<core::panic::unwind_safe::AssertUnwindSafe<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>>, core::task::poll::Poll<()>> (inlined)
+     2.96%     0.27%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet13read_external
+     2.88%     0.00%  prof-6cfe6add9             [.] _RNvNtCsahZyPpiFIIS_13nanocode_sync8external12external_put
+     2.88%     0.00%  prof-6cfe6add9             [.] {async_block#0} (inlined)
+     2.87%     0.00%  prof-6cfe6add9             [.] _RNvMsi_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_4Cold13load_external
+     2.87%     0.48%  [kernel.kallsyms]          [k] __mem_cgroup_charge
+     2.85%     0.00%  prof-6cfe6add9             [.] _RNvMs0_NtCshlGPftTHIEo_13nanocode_zstd9streamingNtB5_16StreamingDecoder15decompress_into
+     2.85%     2.85%  libc.so.6                  [.] 0x00000000001a197f
+     2.82%     0.01%  libc.so.6                  [.] __madvise
+     2.82%     0.04%  [kernel.kallsyms]          [k] tlb_batch_pages_flush
+     2.80%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     2.79%     0.06%  prof-6cfe6add9             [.] _RNvNtNtCshakWeSdl9gN_12nanocode_sys5alloc2os11map_aligned
+     2.76%     0.00%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet7compact
+     2.73%     0.12%  [kernel.kallsyms]          [k] free_pages_and_swap_cache
+     2.73%     0.42%  [kernel.kallsyms]          [k] release_pages
+     2.69%     0.02%  prof-6cfe6add9             [.] _RNvXs9_NtCshcNlLoftBQE_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs8uddhGKtlW_30nanocode_backend_claude_client
+     2.68%     0.00%  prof-6cfe6add9             [.] {async_block#0} (inlined)
+     2.67%     0.01%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext9cold_gate
+     2.67%     0.00%  prof-6cfe6add9             [.] visit_all<nanocode_store_sqlite::{impl#4}::stream::{async_block#1}::{closure_env#0}> (inlined)
+     2.65%     0.00%  prof-6cfe6add9             [.] {closure#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>> (inlined)
+     2.60%     0.02%  [kernel.kallsyms]          [k] __x64_sys_madvise
+     2.57%     0.02%  [kernel.kallsyms]          [k] do_madvise
+     2.54%     0.04%  libc.so.6                  [.] __mmap
+     2.52%     0.04%  [kernel.kallsyms]          [k] madvise_walk_vmas
+     2.48%     0.00%  prof-6cfe6add9             [.] block_on<nanocode_driver::main_async::{async_fn_env#0}> (inlined)
+     2.45%     0.00%  prof-6cfe6add9             [.] main (inlined)
+     2.43%     0.02%  [kernel.kallsyms]          [k] madvise_vma_behavior
+     2.41%     0.44%  [kernel.kallsyms]          [k] get_page_from_freelist
+     2.39%     1.38%  [kernel.kallsyms]          [k] clear_page_erms
+     2.38%     0.01%  [kernel.kallsyms]          [k] __x64_sys_mmap
+     2.37%     0.05%  [kernel.kallsyms]          [k] vm_mmap_pgoff
+     2.36%     0.01%  [kernel.kallsyms]          [k] ksys_mmap_pgoff
+     2.36%     0.00%  prof-6cfe6add9             [.] _RNvXs0_NtNtCse8sqsuodyf7_16nanocode_gatelog5spill6nativeNtB5_19NativeExternalStoreNtNtCsahZyPpiFIIS_13nanocode_sync8external13ExternalStore3get
+     2.33%     0.00%  prof-6cfe6add9             [.] retable<nanocode_gates::writer::{impl#5}::tool_table::{closure_env#1}> (inlined)
+     2.31%     0.00%  prof-6cfe6add9             [.] _RNCNCINvMsh_CsahZyPpiFIIS_13nanocode_syncINtBa_5ActorNtNtCsjmBgNFJJMXe_14nanocode_gates6writer11GateSessionE3runINtNtCsiNekjdl96nZ_4core6result6ResultTNtNtCs85D4Q46IEPg_24nanocode_durability_core8fact_log6ReplayyENtBR_10GatesErrorENCNCNvMNtBT_4taskNtB3O_8GateTask6replay00E00BT_
+     2.29%     0.11%  prof-6cfe6add9             [.] _RINvNtCs85D4Q46IEPg_24nanocode_durability_core8fact_log6foldedNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4fold10ClaudeFoldEB14_
+     2.28%     0.00%  prof-6cfe6add9             [.] {closure#0} (inlined)
+     2.28%     0.18%  [kernel.kallsyms]          [k] mas_wr_store_entry.isra.0
+     2.24%     0.00%  prof-6cfe6add9             [.] _RNCNvMs1_NtCsjmBgNFJJMXe_14nanocode_gates5factsNtNtB9_6writer11GateSession8reopened0B9_
+     2.23%     0.03%  [kernel.kallsyms]          [k] vma_modify
+     2.23%     0.01%  [kernel.kallsyms]          [k] madvise_update_vma
+     2.23%     0.00%  prof-6cfe6add9             [.] _RNvNtNtCshakWeSdl9gN_12nanocode_sys5alloc7segment19large_allocate_with
+     2.18%     0.07%  [kernel.kallsyms]          [k] do_mmap
+     2.17%     1.14%  [kernel.kallsyms]          [k] kmem_cache_alloc
+     2.07%     0.00%  prof-6cfe6add9             [.] block_on_pinned<core::result::Result<(), alloc::string::String>> (inlined)
+     2.06%     0.04%  [kernel.kallsyms]          [k] unmap_single_vma
+     2.04%     0.00%  prof-6cfe6add9             [.] _RNvMs0_NtCshlGPftTHIEo_13nanocode_zstd9streamingNtB5_16StreamingDecoder15decompress_into
+     2.02%     2.02%  libc.so.6                  [.] 0x00000000001a19d2
+     2.02%     0.04%  [kernel.kallsyms]          [k] unmap_vmas
+     1.99%     0.04%  [kernel.kallsyms]          [k] unmap_page_range
+     1.98%     0.24%  [kernel.kallsyms]          [k] vma_complete
+     1.96%     0.11%  [kernel.kallsyms]          [k] zap_pmd_range.isra.0
+     1.91%     0.17%  [kernel.kallsyms]          [k] mas_wr_modify
+     1.90%     0.01%  [kernel.kallsyms]          [k] vfs_read
+     1.90%     0.07%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet17external_contains
+     1.85%     0.00%  prof-6cfe6add9             [.] _RNCNCNCNvMNtCsjmBgNFJJMXe_14nanocode_gates4taskNtB8_8GateTask6replay000Ba_
+     1.83%     0.53%  [kernel.kallsyms]          [k] zap_pte_range
+     1.80%     0.04%  prof-6cfe6add9             [.] _RNCNvMs1_NtCsjmBgNFJJMXe_14nanocode_gates4openNtNtB9_6writer11GateSession6walked0B9_
+     1.79%     0.17%  [kernel.kallsyms]          [k] folio_batch_move_lru
+     1.78%     0.68%  [kernel.kallsyms]          [k] mas_walk
+     1.78%     0.01%  prof-6cfe6add9             [.] _RNCNvCs3S1mIYxvfQW_15nanocode_driver10main_async0B3_
+     1.76%     0.83%  [kernel.kallsyms]          [k] __mod_lruvec_state
+     1.75%     0.01%  [kernel.kallsyms]          [k] mmap_region
+     1.74%     0.03%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet6insert
+     1.74%     0.09%  [kernel.kallsyms]          [k] __mmap_region
+     1.72%     0.00%  prof-6cfe6add9             [.] tool_table (inlined)
+     1.71%     0.64%  [kernel.kallsyms]          [k] __lruvec_stat_mod_folio
+     1.70%     0.00%  prof-6cfe6add9             [.] __rust_begin_short_backtrace<fn() -> std::process::ExitCode, std::process::ExitCode> (inlined)
+     1.70%     0.00%  prof-6cfe6add9             [.] _RNvMs1_Csd4dbT45Vwx2_21nanocode_store_sqliteNtB5_6Sqlite4open
+     1.69%     0.00%  libc.so.6                  [.] pthread_getattr_np
+     1.67%     0.11%  [kernel.kallsyms]          [k] mas_store_prealloc
+     1.63%     0.11%  [kernel.kallsyms]          [k] folio_add_lru_vma
+     1.62%     0.09%  [kernel.kallsyms]          [k] folio_add_lru
+     1.62%     0.51%  prof-6cfe6add9             [.] _RNvCs3S1mIYxvfQW_15nanocode_driver9has_bytes
+     1.62%     0.02%  prof-6cfe6add9             [.] _RINvCs8uddhGKtlW_30nanocode_backend_claude_client14resumed_hashedNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7history14HistoryMessageEB17_
+     1.62%     0.00%  prof-6cfe6add9             [.] {async_block#0} (inlined)
+     1.60%     0.64%  prof-6cfe6add9             [.] _RINvYNtNtNtCs6dJFaLZZr4u_3std4hash6random11RandomStateNtNtCsiNekjdl96nZ_4core4hash11BuildHasher8hash_oneRAhj10_ECse8sqsuodyf7_16nanocode_gatelog
+     1.60%     0.01%  prof-6cfe6add9             [.] _RNCNvMs1_NtCsjmBgNFJJMXe_14nanocode_gates4openNtNtB9_6writer11GateSession15rebuild_entries0B9_
+     1.57%     0.00%  prof-6cfe6add9             [.] _RNvXs9_NtCshcNlLoftBQE_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs8uddhGKtlW_30nanocode_backend_claude_client
+     1.57%     0.09%  [kernel.kallsyms]          [k] vm_area_dup
+     1.56%     0.48%  [kernel.kallsyms]          [k] lock_vma_under_rcu
+     1.56%     0.05%  prof-6cfe6add9             [.] _RNvCs6dWlJzLIJ2Z_7___rustc14___rust_realloc
+     1.55%     0.00%  prof-6cfe6add9             [.] _RNvXs0_NtNtCse8sqsuodyf7_16nanocode_gatelog5spill6nativeNtB5_19NativeExternalStoreNtNtCsahZyPpiFIIS_13nanocode_sync8external13ExternalStore3put
+     1.55%     0.02%  prof-6cfe6add9             [.] _RNvMsi_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_4Cold4body
+     1.53%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_gates::writer::GateSession, core::result::Result<(nanocode_durability_core::fact_log::Replay, u64), nanocode_gates::writer::GatesError>, nanocode_gates::task::{impl#0}::replay::{async_fn#0}::{closure_env#0}> (inlined)
+     1.51%     0.00%  prof-6cfe6add9             [.] snapshot_budget (inlined)
+     1.49%     0.00%  prof-6cfe6add9             [.] freeze (inlined)
+     1.48%     0.03%  [kernel.kallsyms]          [k] do_fault
+     1.48%     0.00%  prof-6cfe6add9             [.] _RNvYNtNtCs6dJFaLZZr4u_3std2fs4FileNtNtNtNtB6_2os4unix2fs7FileExt12write_all_atCse8sqsuodyf7_16nanocode_gatelog
+     1.47%     0.01%  prof-6cfe6add9             [.] _RNCINvMs0_NtNtCs6dJFaLZZr4u_3std4sync4onceNtB8_4Once15call_once_forceNCINvMNtBa_9once_lockINtB1b_8OnceLockINtNtCs5SeityxpVkl_5alloc5boxed3BoxNtCs8uddhGKtlW_30nanocode_backend_claude_client14MessageDigestsEE10initializeNCINvB1a_11get_or_initNCNvMsi_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7historyNtB3Y_6Stored7digests0E0zE0E0B42_
+     1.44%     0.30%  [kernel.kallsyms]          [k] count_memcg_events.constprop.0
+     1.44%     0.01%  [kernel.kallsyms]          [k] ksys_read
+     1.44%     0.00%  [kernel.kallsyms]          [k] __x64_sys_read
+     1.43%     0.03%  prof-6cfe6add9             [.] _RNCNvMs1_NtCsjmBgNFJJMXe_14nanocode_gates4openNtNtB9_6writer11GateSession18turn_facts_between0Cs4C276vBCNRa_14nanocode_agent
+     1.43%     0.01%  prof-6cfe6add9             [.] _RNvMs1_NtCshlGPftTHIEo_13nanocode_zstd6encodeNtB5_7Encoder3new
+     1.42%     0.02%  prof-6cfe6add9             [.] _RNCNvXs0_NtCs1eY2PCaLSpg_23nanocode_backend_claude10durabilityNtNtB9_5agent13ClaudeBuilderNtNtCs4I2SCATp7EW_19nanocode_durability7backend15DurableAgentExt10durability0Cs3S1mIYxvfQW_15nanocode_driver
+     1.42%     0.00%  prof-6cfe6add9             [.] _RNvYNtNtCs6dJFaLZZr4u_3std2fs4FileNtNtNtNtB6_2os4unix2fs7FileExt13read_exact_atCse8sqsuodyf7_16nanocode_gatelog
+     1.41%     0.68%  [kernel.kallsyms]          [k] lru_add_fn
+     1.40%     0.00%  prof-6cfe6add9             [.] _RNvNtCsahZyPpiFIIS_13nanocode_sync8external12external_put
+     1.38%     0.04%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext3get
+     1.38%     0.00%  prof-6cfe6add9             [.] push (inlined)
+     1.38%     0.00%  prof-6cfe6add9             [.] _RNCNCINvMsh_CsahZyPpiFIIS_13nanocode_syncINtBa_5ActorNtNtCsjmBgNFJJMXe_14nanocode_gates6writer11GateSessionE3runINtNtCsiNekjdl96nZ_4core6result6ResultTNtNtBT_5turns9TurnIndexyENtBR_10GatesErrorENCNCNvMNtBT_4taskNtB3d_8GateTask10turn_index00E00Cs4C276vBCNRa_14nanocode_agent
+     1.38%     0.52%  [kernel.kallsyms]          [k] mem_cgroup_commit_charge
+     1.35%     0.00%  prof-6cfe6add9             [.] and_then<nanocode_gatelog::wire::Decoded, nanocode_gatelog::live::LiveError, (), nanocode_gatelog::live::{impl#24}::gate_plain::{closure_env#0}> (inlined)
+     1.35%     0.18%  prof-6cfe6add9             [.] _RNvXsq_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_10ClaudeFoldNtNtCs85D4Q46IEPg_24nanocode_durability_core4fact11DurableFold5apply
+     1.33%     0.00%  prof-6cfe6add9             [.] _RNvXsm_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_6ResumeNtNtB7_5store8LiveSink10gate_plain
+     1.32%     0.00%  prof-6cfe6add9             [.] _RNvNvNtCs6dJFaLZZr4u_3std2fs14read_to_string5inner
+     1.32%     1.17%  [kernel.kallsyms]          [k] srso_alias_return_thunk
+     1.31%     0.01%  libc.so.6                  [.] __getdelim
+     1.31%     0.00%  [kernel.kallsyms]          [k] seq_read
+     1.29%     0.00%  prof-6cfe6add9             [.] _RNCNCNCNvMNtCsjmBgNFJJMXe_14nanocode_gates4taskNtB8_8GateTask10turn_index000Cs4C276vBCNRa_14nanocode_agent
+     1.29%     0.00%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext4thaw
+     1.28%     0.02%  [kernel.kallsyms]          [k] do_read_fault
+     1.27%     0.00%  libc.so.6                  [.] __read_nocancel
+     1.27%     0.28%  [kernel.kallsyms]          [k] filemap_map_pages
+     1.27%     0.57%  [kernel.kallsyms]          [k] mas_wr_node_store
+     1.26%     0.00%  prof-6cfe6add9             [.] poll<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=core::result::Result<core::option::Option<u64>, nanocode_gates::writer::GatesError>> + core::marker::Send), alloc::alloc::Global>>, core::pin::Pin<alloc::boxed::Box<nanocode_sync::oneshot::{impl#2}::closed::{async_fn_env#0}<core::result::Result<core::option::Option<u64>, nanocode_gates::writer::GatesError>>, alloc::alloc::Global>>> (inlined)
+     1.25%     0.04%  [kernel.kallsyms]          [k] seq_read_iter
+     1.25%     0.00%  prof-6cfe6add9             [.] poll<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=core::result::Result<bool, nanocode_gates::writer::GatesError>> + core::marker::Send), alloc::alloc::Global>>, core::pin::Pin<alloc::boxed::Box<nanocode_sync::oneshot::{impl#2}::closed::{async_fn_env#0}<core::result::Result<bool, nanocode_gates::writer::GatesError>>, alloc::alloc::Global>>> (inlined)
+     1.24%     0.00%  prof-6cfe6add9             [.] poll<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=core::result::Result<(nanocode_durability_core::fact_log::Replay, u64), nanocode_gates::writer::GatesError>> + core::marker::Send), alloc::alloc::Global>>, core::pin::Pin<alloc::boxed::Box<nanocode_sync::oneshot::{impl#2}::closed::{async_fn_env#0}<core::result::Result<(nanocode_durability_core::fact_log::Replay, u64), nanocode_gates::writer::GatesError>>, alloc::alloc::Global>>> (inlined)
+     1.22%     1.22%  [kernel.kallsyms]          [k] srso_alias_safe_ret
+     1.22%     0.00%  prof-6cfe6add9             [.] block (inlined)
+     1.22%     0.76%  prof-6cfe6add9             [.] _RNvXs2_NtNtCs6dJFaLZZr4u_3std4hash6randomNtB5_13DefaultHasherNtNtCsiNekjdl96nZ_4core4hash6Hasher5write.13504
+     1.20%     0.31%  [kernel.kallsyms]          [k] __rcu_read_unlock
+     1.20%     0.00%  prof-6cfe6add9             [.] _RNCINvMs1_NtCsjmBgNFJJMXe_14nanocode_gates5factsNtNtBa_6writer11GateSession12turns_foldedNtNtBa_5turns9TurnIndexNCNCNvB4_12turn_indexed00E0Cs4C276vBCNRa_14nanocode_agent
+     1.20%     0.00%  prof-6cfe6add9             [.] _RNCNvMs1_NtCsjmBgNFJJMXe_14nanocode_gates4openNtNtB9_6writer11GateSession10turn_facts0Cs4C276vBCNRa_14nanocode_agent
+     1.19%     0.00%  [unknown]                  [k] 0x000000000000000b
+     1.16%     0.77%  [kernel.kallsyms]          [k] __mod_memcg_lruvec_state
+     1.15%     0.00%  prof-6cfe6add9             [.] {closure#0} (inlined)
+     1.15%     0.46%  [kernel.kallsyms]          [k] rmqueue
+     1.14%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_gates::writer::GateSession, core::result::Result<(nanocode_gates::turns::TurnIndex, u64), nanocode_gates::writer::GatesError>, nanocode_gates::task::{impl#0}::turn_index::{async_fn#0}::{closure_env#0}> (inlined)
+     1.14%     0.94%  [kernel.kallsyms]          [k] entry_SYSRETQ_unsafe_stack
+     1.13%     0.14%  [kernel.kallsyms]          [k] mas_store_gfp
+     1.13%     0.01%  prof-6cfe6add9             [.] _RNvXsj_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7EntriesNtNtNtNtCsiNekjdl96nZ_4core4iter6traits8iterator8Iterator4next
+     1.12%     0.01%  prof-6cfe6add9             [.] _RNvMsh_NtCs85D4Q46IEPg_24nanocode_durability_core4factINtB5_6FoldedNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4fold10ClaudeFoldE4foldB19_
+     1.11%     0.25%  [kernel.kallsyms]          [k] __count_memcg_events
+     1.11%     0.00%  prof-6cfe6add9             [.] _RNvMsk_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_11LiveContext5apply
+     1.11%     0.00%  prof-6cfe6add9             [.] _RNCINvNtCs85D4Q46IEPg_24nanocode_durability_core8fact_log6openedNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4fold10ClaudeFoldE0Cs3S1mIYxvfQW_15nanocode_driver
+     1.11%     0.00%  prof-6cfe6add9             [.] tool_uses (inlined)
+     1.10%     0.01%  prof-6cfe6add9             [.] _RNCINvNtCs85D4Q46IEPg_24nanocode_durability_core8fact_log10fold_factsNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4fold10ClaudeFoldE0Cs3S1mIYxvfQW_15nanocode_driver
+     1.09%     0.05%  [kernel.kallsyms]          [k] show_map_vma
+     1.09%     0.00%  prof-6cfe6add9             [.] with_borrow_mut<nanocode_zstd::streaming::StreamingDecoder, nanocode_gatelog::dictionary::decompress_bytes::{closure_env#3}, core::result::Result<alloc::vec::Vec<u8, alloc::alloc::Global>, nanocode_gatelog::wire::WireError>> (inlined)
+     1.07%     0.03%  [kernel.kallsyms]          [k] show_map
+     1.05%     0.00%  prof-6cfe6add9             [.] {async_block#0} (inlined)
+     1.04%     0.00%  prof-6cfe6add9             [.] compress (inlined)
+     1.04%     0.00%  prof-6cfe6add9             [.] gate_plain (inlined)
+     1.02%     0.00%  prof-6cfe6add9             [.] decompress_bytes (inlined)
+     1.01%     0.00%  prof-6cfe6add9             [.] decompress_into (inlined)
+     1.01%     0.00%  prof-6cfe6add9             [.] seal_last (inlined)
+     1.01%     0.11%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4live8lift_ids
+     0.99%     0.41%  [kernel.kallsyms]          [k] get_mem_cgroup_from_mm
+     0.97%     0.09%  [kernel.kallsyms]          [k] folio_remove_rmap_ptes
+     0.97%     0.00%  prof-6cfe6add9             [.] _RNCNvCs3S1mIYxvfQW_15nanocode_driver7connect0B3_
+     0.96%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.96%     0.00%  prof-6cfe6add9             [.] poll<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=core::result::Result<(nanocode_gates::turns::TurnIndex, u64), nanocode_gates::writer::GatesError>> + core::marker::Send), alloc::alloc::Global>>, core::pin::Pin<alloc::boxed::Box<nanocode_sync::oneshot::{impl#2}::closed::{async_fn_env#0}<core::result::Result<(nanocode_gates::turns::TurnIndex, u64), nanocode_gates::writer::GatesError>>, alloc::alloc::Global>>> (inlined)
+     0.95%     0.00%  prof-6cfe6add9             [.] settle (inlined)
+     0.95%     0.00%  prof-6cfe6add9             [.] try_with<core::cell::RefCell<nanocode_zstd::encode::EncodeScratch>, nanocode_zstd::encode::compress_joined::{closure_env#0}, ()> (inlined)
+     0.94%     0.62%  prof-6cfe6add9             [.] _RNvNtNtCshakWeSdl9gN_12nanocode_sys6blake34rows8compress
+     0.94%     0.00%  prof-6cfe6add9             [.] _RNvXs2_NtCsahZyPpiFIIS_13nanocode_sync6futureINtB5_6SelectINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxINtB5_11CatchUnwindINtNtNtBZ_5panic11unwind_safe16AssertUnwindSafeIBV_IB1r_DNtNtNtBZ_6future6future6Futurep6OutputINtNtBZ_6result6ResultuNtNtCsj3jRjRoFKeh_20nanocode_agent_types5error13NanocodeErrorENtNtBZ_6marker4SendEL_EEEEEEIBV_IB1r_NCNvMs0_NtB7_7oneshotINtB5V_6SenderIB3Q_B3P_IB1r_DNtNtBZ_3any3AnyB5c_EL_EEE6closed0EEEB3d_4pollCs1eY2PCaLSpg_23nanocode_backend_claude
+     0.94%     0.00%  prof-6cfe6add9             [.] compress (inlined)
+     0.92%     0.01%  prof-6cfe6add9             [.] _RNvXNtNtCsiNekjdl96nZ_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtB6_5slice4iter4IterNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7history14HistoryMessageENCINvCs8uddhGKtlW_30nanocode_backend_claude_client14resumed_hashedB1D_E0EINtNtB6_6result6ResultzNtB2W_11ClaudeErrorEENtNtNtB4_6traits8iterator8Iterator4nextB1J_
+     0.92%     0.02%  [kernel.kallsyms]          [k] perf_event_mmap
+     0.92%     0.00%  prof-6cfe6add9             [.] _RNvMsn_NtCs5SeityxpVkl_5alloc4syncINtB5_3ArcNtNtNtCse8sqsuodyf7_16nanocode_gatelog5spill6native9SpillFileE9drop_slowBM_
+     0.92%     0.24%  [kernel.kallsyms]          [k] folio_add_new_anon_rmap
+     0.91%     0.02%  prof-6cfe6add9             [.] _RNvMsr_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_10ClaudeFold9push_kept
+     0.91%     0.00%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet13read_external
+     0.90%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.90%     0.00%  prof-6cfe6add9             [.] try_with<core::cell::RefCell<nanocode_zstd::encode::EncodeScratch>, nanocode_zstd::encode::{impl#0}::compress::{closure_env#0}, ()> (inlined)
+     0.88%     0.00%  prof-6cfe6add9             [.] _RNvXNtNtCsiNekjdl96nZ_4core4iter8adaptersINtB2_12GenericShuntINtNtB2_3map3MapINtNtNtB6_5slice4iter4IterNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7history14HistoryMessageENCINvCs8uddhGKtlW_30nanocode_backend_claude_client14resumed_hashedB1D_E0EINtNtB6_6result6ResultzNtB2W_11ClaudeErrorEENtNtNtB4_6traits8iterator8Iterator4nextB1J_
+     0.88%     0.03%  [kernel.kallsyms]          [k] flush_tlb_mm_range
+     0.87%     0.00%  prof-6cfe6add9             [.] with<core::cell::RefCell<nanocode_zstd::encode::EncodeScratch>, nanocode_zstd::encode::compress_joined::{closure_env#0}, ()> (inlined)
+     0.87%     0.05%  [kernel.kallsyms]          [k] perf_event_mmap_event
+     0.86%     0.68%  [kernel.kallsyms]          [k] native_flush_tlb_one_user
+     0.85%     0.12%  [kernel.kallsyms]          [k] free_pgtables
+     0.85%     0.29%  [kernel.kallsyms]          [k] lru_gen_add_folio
+     0.85%     0.18%  [kernel.kallsyms]          [k] set_pte_range
+     0.84%     0.01%  prof-6cfe6add9             [.] _RNCNvMsA_NtCs1eY2PCaLSpg_23nanocode_backend_claude5agentNtB7_5State10run_locked0B9_
+     0.84%     0.01%  prof-6cfe6add9             [.] _RNCNvNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7request16request_response0B7_
+     0.83%     0.00%  prof-6cfe6add9             [.] {closure#0} (inlined)
+     0.83%     0.34%  [kernel.kallsyms]          [k] lru_gen_del_folio.constprop.0
+     0.83%     0.12%  [kernel.kallsyms]          [k] flush_tlb_func
+     0.81%     0.05%  [kernel.kallsyms]          [k] perf_iterate_sb
+     0.81%     0.00%  prof-6cfe6add9             [.] write (inlined)
+     0.81%     0.00%  prof-6cfe6add9             [.] external_put (inlined)
+     0.80%     0.00%  libc.so.6                  [.] __libc_pwrite
+     0.80%     0.20%  [kernel.kallsyms]          [k] __rcu_read_lock
+     0.80%     0.01%  prof-6cfe6add9             [.] _RNCNvNtCs1eY2PCaLSpg_23nanocode_backend_claude7session5serve0B5_
+     0.80%     0.00%  [kernel.kallsyms]          [k] __x64_sys_pwrite64
+     0.80%     0.06%  [kernel.kallsyms]          [k] lru_add_drain
+     0.79%     0.01%  prof-6cfe6add9             [.] _RINvCs8uddhGKtlW_30nanocode_backend_claude_client8api_bodyNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7history14HistoryMessageEB10_
+     0.79%     0.00%  prof-6cfe6add9             [.] load_external (inlined)
+     0.79%     0.03%  prof-6cfe6add9             [.] _RNCNvNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent6rounds10run_rounds0B7_
+     0.79%     0.00%  prof-6cfe6add9             [.] {async_fn#0}<nanocode_store_sqlite::{impl#4}::stream::{async_block#1}::{closure_env#0}> (inlined)
+     0.78%     0.02%  prof-6cfe6add9             [.] _RNvMs9_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_3Raw2of
+     0.76%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.76%     0.00%  prof-6cfe6add9             [.] prepare (inlined)
+     0.76%     0.32%  [kernel.kallsyms]          [k] try_charge_memcg
+     0.76%     0.02%  [kernel.kallsyms]          [k] seq_path
+     0.76%     0.10%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4live8lift_ids
+     0.76%     0.00%  prof-6cfe6add9             [.] replace<usize> (inlined)
+     0.75%     0.09%  [kernel.kallsyms]          [k] perf_iterate_ctx
+     0.75%     0.00%  prof-6cfe6add9             [.] _RNvMsi_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7historyNtB5_6Stored7digests
+     0.75%     0.00%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4wire14decode_entries
+     0.75%     0.00%  prof-6cfe6add9             [.] apply (inlined)
+     0.74%     0.01%  prof-6cfe6add9             [.] _RNvMs0_NtNtNtNtCs6dJFaLZZr4u_3std3sys4sync4once5futexNtB5_4Once4call
+     0.74%     0.00%  prof-6cfe6add9             [.] try_with<core::cell::RefCell<nanocode_zstd::streaming::StreamingDecoder>, std::thread::local::{impl#6}::with_borrow_mut::{closure_env#0}<nanocode_zstd::streaming::StreamingDecoder, nanocode_gatelog::dictionary::decompress_bytes::{closure_env#3}, core::result::Result<alloc::vec::Vec<u8, alloc::alloc::Global>, nanocode_gatelog::wire::WireError>>, core::result::Result<alloc::vec::Vec<u8, alloc::alloc::Global>, nanocode_gatelog::wire::WireError>> (inlined)
+     0.74%     0.01%  [kernel.kallsyms]          [k] vfs_write
+     0.74%     0.03%  [kernel.kallsyms]          [k] lru_add_drain_cpu
+     0.73%     0.73%  [kernel.kallsyms]          [k] native_irq_return_iret
+     0.72%     0.02%  [kernel.kallsyms]          [k] alloc_pages
+     0.72%     0.01%  prof-6cfe6add9             [.] _RNvMsn_NtCs5SeityxpVkl_5alloc4syncINtB5_3ArcNtNtCsahZyPpiFIIS_13nanocode_sync8external12ExternalBlobE9drop_slowCse8sqsuodyf7_16nanocode_gatelog
+     0.71%     0.34%  [kernel.kallsyms]          [k] __pte_offset_map_lock
+     0.71%     0.12%  [kernel.kallsyms]          [k] entry_SYSCALL_64
+     0.71%     0.32%  [kernel.kallsyms]          [k] free_unref_page_list
+     0.71%     0.00%  prof-6cfe6add9             [.] large_allocate_with (inlined)
+     0.71%     0.10%  [kernel.kallsyms]          [k] __mem_cgroup_uncharge_list
+     0.70%     0.00%  prof-6cfe6add9             [.] external_contains (inlined)
+     0.70%     0.00%  [kernel.kallsyms]          [k] ext4_buffered_write_iter
+     0.70%     0.00%  [kernel.kallsyms]          [k] ext4_file_write_iter
+     0.70%     0.00%  prof-6cfe6add9             [.] _RNCNvMsA_NtCs1eY2PCaLSpg_23nanocode_backend_claude5agentNtB7_5State8response0B9_
+     0.68%     0.00%  prof-6cfe6add9             [.] with<core::cell::RefCell<nanocode_zstd::encode::EncodeScratch>, nanocode_zstd::encode::{impl#0}::compress::{closure_env#0}, ()> (inlined)
+     0.68%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.67%     0.00%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4wire6decode
+     0.67%     0.25%  [kernel.kallsyms]          [k] __memcg_slab_post_alloc_hook
+     0.67%     0.08%  [kernel.kallsyms]          [k] anon_vma_clone
+     0.66%     0.20%  [kernel.kallsyms]          [k] __folio_throttle_swaprate
+     0.66%     0.02%  prof-6cfe6add9             [.] sqlite3RunParser
+     0.66%     0.19%  [kernel.kallsyms]          [k] percpu_counter_add_batch
+     0.66%     0.20%  [kernel.kallsyms]          [k] mas_preallocate
+     0.66%     0.43%  prof-6cfe6add9             [.] _RNvMs4_NtCse8sqsuodyf7_16nanocode_gatelog4wireNtB5_6Reader3var
+     0.65%     0.01%  [kernel.kallsyms]          [k] generic_perform_write
+     0.64%     0.00%  prof-6cfe6add9             [.] sections_streaming (inlined)
+     0.64%     0.01%  prof-6cfe6add9             [.] _RNCNvMsD_NtCs1eY2PCaLSpg_23nanocode_backend_claude5agentNtB7_5State13release_local0B9_
+     0.64%     0.00%  prof-6cfe6add9             [.] __rust_alloc (inlined)
+     0.64%     0.00%  prof-6cfe6add9             [.] open<nanocode_backend_claude::durability::fold::ClaudeFold, alloc::vec::Vec<(u64, nanocode_durability_core::fact::Fact<nanocode_durability_core::fact::Value, alloc::boxed::Box<serde_json::raw::RawValue, alloc::alloc::Global>>), alloc::alloc::Global>, nanocode_durability_core::fact_log::folded::{closure_env#0}<nanocode_backend_claude::durability::fold::ClaudeFold>> (inlined)
+     0.63%     0.00%  prof-6cfe6add9             [.] with_capacity_in<u8, alloc::alloc::Global> (inlined)
+     0.63%     0.00%  prof-6cfe6add9             [.] allocate (inlined)
+     0.63%     0.02%  [kernel.kallsyms]          [k] __pte_alloc
+     0.63%     0.21%  [kernel.kallsyms]          [k] mas_find
+     0.62%     0.00%  prof-6cfe6add9             [.] _RNvNvNtCshakWeSdl9gN_12nanocode_sys5entry19SPLIT_COLD_SEGMENTS5split
+     0.62%     0.19%  [kernel.kallsyms]          [k] perf_event_mmap_output
+     0.62%     0.02%  prof-6cfe6add9             [.] _RNvMs8_NtCs5SeityxpVkl_5alloc7raw_vecNtB5_11RawVecInner11finish_growCshlGPftTHIEo_13nanocode_zstd
+     0.62%     0.16%  [kernel.kallsyms]          [k] pte_offset_map_nolock
+     0.62%     0.00%  prof-6cfe6add9             [.] _RNvMsi_NtNtNtCs6dJFaLZZr4u_3std3sys2fs4unixNtB5_4File6open_c
+     0.61%     0.00%  prof-6cfe6add9             [.] _RNvMs1_Csd4dbT45Vwx2_21nanocode_store_sqliteNtB5_6Sqlite4open
+     0.61%     0.26%  [kernel.kallsyms]          [k] irqentry_exit_to_user_mode
+     0.61%     0.22%  [kernel.kallsyms]          [k] __call_rcu_common
+     0.61%     0.01%  prof-6cfe6add9             [.] _RNvXsx_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7historyNtB5_14HistoryMessageNtCs8uddhGKtlW_30nanocode_backend_claude_client11WireMessage7digests
+     0.61%     0.09%  [kernel.kallsyms]          [k] irqentry_exit
+     0.61%     0.00%  prof-6cfe6add9             [.] _RNvMsj_NtCs6dJFaLZZr4u_3std2fsNtB5_11OpenOptions5__open
+     0.61%     0.25%  prof-6cfe6add9             [.] _RNvMNtNtCshakWeSdl9gN_12nanocode_sys5alloc5localNtB2_5State10deallocate
+     0.60%     0.28%  [kernel.kallsyms]          [k] set_ptes.isra.0
+     0.60%     0.00%  prof-6cfe6add9             [.] {async_block#0}<nanocode_driver::Counted<nanocode_store_sqlite::Sqlite>> (inlined)
+     0.60%     0.28%  [kernel.kallsyms]          [k] arch_exit_to_user_mode_prepare.isra.0
+     0.60%     0.50%  [kernel.kallsyms]          [k] __mod_node_page_state
+     0.60%     0.00%  prof-6cfe6add9             [.] alloc (inlined)
+     0.60%     0.19%  [kernel.kallsyms]          [k] __rmqueue_pcplist
+     0.59%     0.04%  [kernel.kallsyms]          [k] mas_node_count_gfp
+     0.59%     0.00%  [kernel.kallsyms]          [k] pte_alloc_one
+     0.58%     0.00%  prof-6cfe6add9             [.] sqlite3PagerSharedLock
+     0.58%     0.00%  prof-6cfe6add9             [.] _RNvNtCsahZyPpiFIIS_13nanocode_sync8external12external_put
+     0.58%     0.48%  prof-6cfe6add9             [.] _RINvNtNtNtNtCsiNekjdl96nZ_4core5slice4sort6shared9smallsort12sort8_stableAhj10_NvYB19_NtNtBa_3cmp10PartialOrd2ltECse8sqsuodyf7_16nanocode_gatelog
+     0.58%     0.01%  prof-6cfe6add9             [.] _RNvXs1_NtCshakWeSdl9gN_12nanocode_sys3pinINtB5_6ScopedNCNCNvNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent10start_turn0s1_0NtNtCs9rut1pUFabU_14nanocode_trace4span4SpanENtNtNtCsiNekjdl96nZ_4core6future6future6Future4pollBY_
+     0.57%     0.00%  prof-6cfe6add9             [.] {closure#0} (inlined)
+     0.57%     0.00%  prof-6cfe6add9             [.] _RNvXs2_NtCsahZyPpiFIIS_13nanocode_sync6futureINtB5_6SelectINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputINtNtBZ_6result6ResultbNtNtCsjmBgNFJJMXe_14nanocode_gates6writer10GatesErrorENtNtBZ_6marker4SendEL_EEIBV_IB1r_NCNvMs0_NtB7_7oneshotINtB4w_6SenderB2C_E6closed0EEEB20_4pollB33_
+     0.57%     0.00%  prof-6cfe6add9             [.] sqlite3InitOne
+     0.56%     0.08%  [kernel.kallsyms]          [k] _raw_spin_lock
+     0.56%     0.05%  [kernel.kallsyms]          [k] mas_alloc_nodes
+     0.55%     0.00%  prof-6cfe6add9             [.] index_section (inlined)
+     0.55%     0.00%  prof-6cfe6add9             [.] put (inlined)
+     0.55%     0.01%  libc.so.6                  [.] __libc_pread
+     0.54%     0.00%  prof-6cfe6add9             [.] with<core::cell::RefCell<nanocode_zstd::streaming::StreamingDecoder>, std::thread::local::{impl#6}::with_borrow_mut::{closure_env#0}<nanocode_zstd::streaming::StreamingDecoder, nanocode_gatelog::dictionary::decompress_bytes::{closure_env#3}, core::result::Result<alloc::vec::Vec<u8, alloc::alloc::Global>, nanocode_gatelog::wire::WireError>>, core::result::Result<alloc::vec::Vec<u8, alloc::alloc::Global>, nanocode_gatelog::wire::WireError>> (inlined)
+     0.54%     0.00%  prof-6cfe6add9             [.] alloc_impl_runtime (inlined)
+     0.54%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.53%     0.01%  [kernel.kallsyms]          [k] __x64_sys_pread64
+     0.53%     0.00%  prof-6cfe6add9             [.] _RNCNvMsA_NtCs1eY2PCaLSpg_23nanocode_backend_claude5agentNtB7_5State16request_response0B9_
+     0.53%     0.26%  [kernel.kallsyms]          [k] blk_cgroup_congested
+     0.53%     0.39%  prof-6cfe6add9             [.] _RNvMs3_NtCs1Z8mQ8JSA9e_10serde_json4readNtB5_9SliceRead14skip_to_escape
+     0.53%     0.00%  [kernel.kallsyms]          [k] ext4_file_read_iter
+     0.53%     0.00%  [kernel.kallsyms]          [k] generic_file_read_iter
+     0.52%     0.00%  prof-6cfe6add9             [.] _RNvMsr_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_10ClaudeFold6settle
+     0.52%     0.29%  [kernel.kallsyms]          [k] __pte_offset_map
+     0.52%     0.03%  [kernel.kallsyms]          [k] filemap_read
+     0.52%     0.03%  [kernel.kallsyms]          [k] sysvec_apic_timer_interrupt
+     0.52%     0.00%  [kernel.kallsyms]          [k] asm_sysvec_apic_timer_interrupt
+     0.52%     0.04%  [kernel.kallsyms]          [k] call_rcu
+     0.51%     0.00%  prof-6cfe6add9             [.] call_once<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>, ()> (inlined)
+     0.50%     0.00%  prof-6cfe6add9             [.] _RNvMs0_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability5factsNtB5_8Sections2of
+     0.50%     0.00%  prof-6cfe6add9             [.] catch_unwind<core::panic::unwind_safe::AssertUnwindSafe<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>>, core::task::poll::Poll<()>> (inlined)
+     0.50%     0.01%  prof-6cfe6add9             [.] _RNvMsr_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_10ClaudeFold4kept
+     0.50%     0.00%  prof-6cfe6add9             [.] _RNvMs6_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_11ColdBuilder6finish
+     0.49%     0.00%  prof-6cfe6add9             [.] append_elements<u8, alloc::alloc::Global> (inlined)
+     0.49%     0.00%  prof-6cfe6add9             [.] open (inlined)
+     0.48%     0.00%  prof-6cfe6add9             [.] btreeBeginTrans
+     0.48%     0.26%  [kernel.kallsyms]          [k] __memset
+     0.47%     0.00%  prof-6cfe6add9             [.] _RNvMse_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_4Kept2of
+     0.47%     0.00%  prof-6cfe6add9             [.] with_capacity_in<alloc::alloc::Global> (inlined)
+     0.47%     0.01%  prof-6cfe6add9             [.] _RNvMs9_NtCskO7gykAUMFE_15nanocode_digest6blake3NtB5_10ChunkState14compress_block
+     0.47%     0.00%  prof-6cfe6add9             [.] waiting (inlined)
+     0.47%     0.00%  prof-6cfe6add9             [.] alloc_impl (inlined)
+     0.46%     0.01%  prof-6cfe6add9             [.] sqlite3Prepare
+     0.46%     0.00%  prof-6cfe6add9             [.] _RNvMs1_CshEd6Dpcnx6R_8rusqliteNtB5_10Connection13execute_batch
+     0.46%     0.00%  prof-6cfe6add9             [.] _RNvMs_NtCshEd6Dpcnx6R_8rusqlite16inner_connectionNtB4_15InnerConnection7prepare
+     0.46%     0.00%  prof-6cfe6add9             [.] sqlite3LockAndPrepare
+     0.46%     0.00%  prof-6cfe6add9             [.] sqlite3_prepare_v3
+     0.46%     0.13%  [kernel.kallsyms]          [k] unlink_anon_vmas
+     0.46%     0.00%  prof-6cfe6add9             [.] append_elements_unreserved<u8, alloc::alloc::Global> (inlined)
+     0.46%     0.16%  [kernel.kallsyms]          [k] _copy_to_iter
+     0.46%     0.00%  prof-6cfe6add9             [.] sort_unstable<[u8; 16]> (inlined)
+     0.45%     0.00%  prof-6cfe6add9             [.] sqlite3Pragma
+     0.45%     0.09%  prof-6cfe6add9             [.] _RNvMNtNtCshakWeSdl9gN_12nanocode_sys5alloc5localNtB2_5State8allocate
+     0.45%     0.02%  [kernel.kallsyms]          [k] ext4_da_write_begin
+     0.45%     0.02%  prof-6cfe6add9             [.] _RNvNtCskO7gykAUMFE_15nanocode_digest6blake36blake3
+     0.44%     0.00%  prof-6cfe6add9             [.] drive<core::pin::Pin<&mut dyn core::future::future::Future<Output=core::result::Result<(), alloc::string::String>>>> (inlined)
+     0.44%     0.00%  prof-6cfe6add9             [.] sqlite3ReadSchema
+     0.44%     0.12%  [kernel.kallsyms]          [k] kmem_cache_free
+     0.44%     0.34%  [kernel.kallsyms]          [k] mangle_path
+     0.43%     0.26%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4live9place_ids
+     0.43%     0.00%  prof-6cfe6add9             [.] sqlite3Init
+     0.43%     0.00%  prof-6cfe6add9             [.] to_vec<u8, alloc::alloc::Global> (inlined)
+     0.43%     0.01%  [kernel.kallsyms]          [k] copy_page_to_iter
+     0.43%     0.01%  prof-6cfe6add9             [.] _RNvXs_NtNtCsiNekjdl96nZ_4core6future6futureINtNtB8_3pin3PinQNCNCNvMsA_NtCs1eY2PCaLSpg_23nanocode_backend_claude5agentNtB16_5State3run00ENtB4_6Future4pollB18_
+     0.43%     0.00%  prof-6cfe6add9             [.] sort_unstable<[u8; 16]> (inlined)
+     0.42%     0.10%  [kernel.kallsyms]          [k] syscall_exit_to_user_mode
+     0.42%     0.00%  prof-6cfe6add9             [.] write_all_at<std::fs::File> (inlined)
+     0.42%     0.00%  prof-6cfe6add9             [.] _RNvMs_NtNtCse8sqsuodyf7_16nanocode_gatelog5spill6nativeNtB4_19NativeExternalStore9put_inner
+     0.42%     0.20%  [kernel.kallsyms]          [k] down_write
+     0.42%     0.28%  [kernel.kallsyms]          [k] post_alloc_hook
+     0.41%     0.02%  [kernel.kallsyms]          [k] mas_wr_bnode
+     0.41%     0.10%  [kernel.kallsyms]          [k] vma_expand
+     0.41%     0.00%  prof-6cfe6add9             [.] _RNvMs_NtCshEd6Dpcnx6R_8rusqlite16inner_connectionNtB4_15InnerConnection15open_with_flags
+     0.41%     0.31%  prof-6cfe6add9             [.] _RNvNtNtCshlGPftTHIEo_13nanocode_zstd6encode9sequences9add_extra
+     0.41%     0.00%  prof-6cfe6add9             [.] resumed_hashed<nanocode_backend_claude::agent::history::HistoryMessage> (inlined)
+     0.41%     0.00%  prof-6cfe6add9             [.] folded<nanocode_backend_claude::durability::fold::ClaudeFold> (inlined)
+     0.40%     0.00%  prof-6cfe6add9             [.] {async_block#0} (inlined)
+     0.40%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.40%     0.01%  prof-6cfe6add9             [.] _RNvMs8_NtCskO7gykAUMFE_15nanocode_digest6blake3NtB5_6Blake36update
+     0.40%     0.00%  prof-6cfe6add9             [.] compress_joined (inlined)
+     0.40%     0.00%  prof-6cfe6add9             [.] _RNvMsp_Cs8uddhGKtlW_30nanocode_backend_claude_clientNtB5_14MessageDigests2of
+     0.39%     0.00%  prof-6cfe6add9             [.] walIndexPageRealloc
+     0.39%     0.00%  prof-6cfe6add9             [.] run<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>> (inlined)
+     0.39%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.39%     0.25%  prof-6cfe6add9             [.] _RNvXs3_NtNtCsiNekjdl96nZ_4core5slice3cmphINtB5_14SlicePartialEqhE17equal_same_lengthCs1eY2PCaLSpg_23nanocode_backend_claude
+     0.39%     0.22%  [kernel.kallsyms]          [k] policy_nodemask
+     0.39%     0.39%  libc.so.6                  [.] 0x00000000001a1efa
+     0.39%     0.00%  prof-6cfe6add9             [.] filtered_sorted (inlined)
+     0.39%     0.13%  [kernel.kallsyms]          [k] anon_vma_interval_tree_insert
+     0.38%     0.36%  [kernel.kallsyms]          [k] srso_alias_untrain_ret
+     0.38%     0.00%  prof-6cfe6add9             [.] compress (inlined)
+     0.38%     0.00%  prof-6cfe6add9             [.] set<usize> (inlined)
+     0.38%     0.03%  prof-6cfe6add9             [.] _RNvXs_NtNtCs5SeityxpVkl_5alloc3vec21spec_from_iter_nestedINtB6_3VecTyINtNtCs85D4Q46IEPg_24nanocode_durability_core4fact4FactNtB18_5ValueINtNtB8_5boxed3BoxNtNtCs1Z8mQ8JSA9e_10serde_json3raw8RawValueEEEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCsiNekjdl96nZ_4core4iter8adapters3zip3ZipINtNtNtB3Q_3ops5range9RangeFromyEINtNtB3M_3map3MapINtNtB6_9into_iter8IntoIterIB16_B2a_B2a_EENvNtCsjmBgNFJJMXe_14nanocode_gates5facts7inlinedEEE9from_iterB63_
+     0.38%     0.01%  libc.so.6                  [.] __close
+     0.38%     0.00%  prof-6cfe6add9             [.] write<([u8; 16], ())> (inlined)
+     0.38%     0.10%  [kernel.kallsyms]          [k] irqentry_enter
+     0.37%     0.00%  prof-6cfe6add9             [.] _RNvMs7_NtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability4foldNtB5_9ColdBlock4seal
+     0.37%     0.12%  [kernel.kallsyms]          [k] vma_prepare
+     0.37%     0.00%  prof-6cfe6add9             [.] digests (inlined)
+     0.37%     0.00%  prof-6cfe6add9             [.] digests (inlined)
+     0.37%     0.00%  [kernel.kallsyms]          [k] __x64_sys_close
+     0.37%     0.24%  [kernel.kallsyms]          [k] free_unref_page_prepare
+     0.36%     0.00%  prof-6cfe6add9             [.] try_process<core::iter::adapters::map::Map<core::slice::iter::Iter<nanocode_backend_claude::agent::history::HistoryMessage>, nanocode_backend_claude_client::resumed_hashed::{closure_env#0}<nanocode_backend_claude::agent::history::HistoryMessage>>, nanocode_backend_claude_client::MessageDigests, core::result::Result<!, nanocode_backend_claude_client::ClaudeError>, core::result::{impl#26}::from_iter::{closure_env#0}<nanocode_backend_claude_client::MessageDigests, nanocode_backend_claude_client::ClaudeError, alloc::vec::Vec<nanocode_backend_claude_client::MessageDigests, alloc::alloc::Global>, core::iter::adapters::map::Map<core::slice::iter::Iter<nanocode_backend_claude::agent::history::HistoryMessage>, nanocode_backend_claude_client::resumed_hashed::{closure_env#0}<nanocode_backend_claude::agent::history::HistoryMessage>>>, alloc::vec::Vec<nanocode_backend_claude_client::MessageDigests, alloc::alloc::Global>> (inlined)
+     0.36%     0.00%  prof-6cfe6add9             [.] push<(u64, [u8; 16]), alloc::alloc::Global> (inlined)
+     0.36%     0.01%  [kernel.kallsyms]          [k] __fput_sync
+     0.36%     0.00%  prof-6cfe6add9             [.] call_once<core::task::poll::Poll<()>, nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>> (inlined)
+     0.36%     0.11%  [kernel.kallsyms]          [k] consume_stock
+     0.36%     0.00%  prof-6cfe6add9             [.] yy_reduce (inlined)
+     0.36%     0.24%  [kernel.kallsyms]          [k] uncharge_folio
+     0.36%     0.00%  prof-6cfe6add9             [.] _RNvXsp_NtCs5SeityxpVkl_5alloc3vecINtB5_3VecNtNtCse8sqsuodyf7_16nanocode_gatelog4live7SegmentENtNtNtCsiNekjdl96nZ_4core3ops4drop4Drop4dropCsjmBgNFJJMXe_14nanocode_gates
+     0.36%     0.01%  [kernel.kallsyms]          [k] __fput
+     0.35%     0.00%  prof-6cfe6add9             [.] _RNCNvMsE_Cs8uddhGKtlW_30nanocode_backend_claude_clientNtB7_12ClaudeClient13post_admitted0Cs1eY2PCaLSpg_23nanocode_backend_claude
+     0.35%     0.00%  prof-6cfe6add9             [.] to_vec_in<u8, alloc::alloc::Global> (inlined)
+     0.35%     0.00%  prof-6cfe6add9             [.] open_with (inlined)
+     0.35%     0.19%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4wire9put_entry
+     0.35%     0.01%  prof-6cfe6add9             [.] _RNCNvCs3S1mIYxvfQW_15nanocode_driver6reopen0B3_
+     0.35%     0.10%  [kernel.kallsyms]          [k] mas_update_gap.part.0
+     0.35%     0.00%  prof-6cfe6add9             [.] _RINvMsC_Cs8uddhGKtlW_30nanocode_backend_claude_clientNtB6_11WireProfile27prepare_cached_wire_stampedNtNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7history14HistoryMessageEB1G_
+     0.35%     0.02%  prof-6cfe6add9             [.] _RNvNtCse8sqsuodyf7_16nanocode_gatelog4live21pack_external_segment
+     0.35%     0.10%  [kernel.kallsyms]          [k] sync_regs
+     0.34%     0.07%  prof-6cfe6add9             [.] _RNvNtNtCs1eY2PCaLSpg_23nanocode_backend_claude5agent7history12packed_index
+     0.34%     0.02%  prof-6cfe6add9             [.] _RNvMs9_NtCskO7gykAUMFE_15nanocode_digest6blake3NtB5_10ChunkState6update
+     0.34%     0.00%  prof-6cfe6add9             [.] _RNvXs0_NtNtCsiNekjdl96nZ_4core6future7poll_fnINtB5_6PollFnNCNCNvMs0_NtCs5ksBmId6zpy_17nanocode_platform6nativeINtB14_5TimedINtNtB9_3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtB7_6future6Futurep6OutputINtNtB9_6result6ResultNtNtNtCs8uddhGKtlW_30nanocode_backend_claude_client9transport4host12HttpResponseNtB3E_9HttpErrorENtNtB9_6marker4SendEL_EEE3run00EB2N_4pollB3I_
+     0.34%     0.00%  prof-6cfe6add9             [.] _RNvMsf_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_7SeenSet17external_contains
+     0.34%     0.01%  [kernel.kallsyms]          [k] dput
+     0.34%     0.00%  prof-6cfe6add9             [.] insert<[u8; 16], std::hash::random::RandomState, alloc::alloc::Global> (inlined)
+     0.34%     0.00%  prof-6cfe6add9             [.] extend_from_slice<u8, alloc::alloc::Global> (inlined)
+     0.34%     0.03%  [kernel.kallsyms]          [k] d_path
+     0.34%     0.00%  prof-6cfe6add9             [.] get (inlined)
+     0.34%     0.00%  prof-6cfe6add9             [.] section_source (inlined)
+     0.34%     0.00%  [kernel.kallsyms]          [k] get_unmapped_area
+     0.33%     0.00%  prof-6cfe6add9             [.] {closure#0} (inlined)
+     0.33%     0.00%  prof-6cfe6add9             [.] do_call<core::panic::unwind_safe::AssertUnwindSafe<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>>, core::task::poll::Poll<()>> (inlined)
+     0.33%     0.11%  [kernel.kallsyms]          [k] mas_prev_range
+     0.33%     0.00%  prof-6cfe6add9             [.] _RINvNtCsiNekjdl96nZ_4core3ptr9drop_glueNtNtCse8sqsuodyf7_16nanocode_gatelog4live4ColdEBF_
+     0.33%     0.01%  [kernel.kallsyms]          [k] do_sys_openat2
+     0.33%     0.00%  [kernel.kallsyms]          [k] __x64_sys_openat
+     0.33%     0.00%  prof-6cfe6add9             [.] drop_glue<std::os::fd::owned::OwnedFd> (inlined)
+     0.32%     0.00%  prof-6cfe6add9             [.] _RNCNvMsE_Cs8uddhGKtlW_30nanocode_backend_claude_clientNtB7_12ClaudeClient15stream_prepared0Cs1eY2PCaLSpg_23nanocode_backend_claude
+     0.32%     0.00%  prof-6cfe6add9             [.] _RNCNvMsE_Cs8uddhGKtlW_30nanocode_backend_claude_clientNtB7_12ClaudeClient16post_with_permit0Cs1eY2PCaLSpg_23nanocode_backend_claude
+     0.32%     0.00%  prof-6cfe6add9             [.] _RNCNvMsE_Cs8uddhGKtlW_30nanocode_backend_claude_clientNtB7_12ClaudeClient4post0Cs1eY2PCaLSpg_23nanocode_backend_claude
+     0.32%     0.00%  prof-6cfe6add9             [.] partition_lomuto_branchless_cyclic<[u8; 16], fn(&[u8; 16], &[u8; 16]) -> bool> (inlined)
+     0.32%     0.00%  prof-6cfe6add9             [.] insert<[u8; 16], (), std::hash::random::RandomState, alloc::alloc::Global> (inlined)
+     0.32%     0.01%  ld-linux-x86-64.so.2       [.] _dl_catch_exception
+     0.32%     0.00%  prof-6cfe6add9             [.] poll<&mut nanocode_backend_claude::agent::{impl#38}::run::{async_fn#0}::{async_block_env#0}> (inlined)
+     0.32%     0.01%  prof-6cfe6add9             [.] _RNCNvNtNtCs1eY2PCaLSpg_23nanocode_backend_claude10durability5facts5serve0B7_
+     0.31%     0.00%  prof-6cfe6add9             [.] {closure#0}<alloc::boxed::Box<nanocode_backend_claude_client::MessageDigests, alloc::alloc::Global>, nanocode_backend_claude::agent::history::{impl#20}::digests::{closure_env#0}> (inlined)
+     0.31%     0.00%  [kernel.kallsyms]          [k] __dentry_kill
+     0.31%     0.00%  [kernel.kallsyms]          [k] dentry_unlink_inode
+     0.31%     0.00%  [kernel.kallsyms]          [k] evict
+     0.31%     0.00%  [kernel.kallsyms]          [k] iput
+     0.31%     0.06%  [kernel.kallsyms]          [k] arch_get_unmapped_area_topdown
+     0.31%     0.00%  prof-6cfe6add9             [.] _RNvMsi_NtCse8sqsuodyf7_16nanocode_gatelog4liveNtB5_4Cold13load_external
+     0.31%     0.00%  prof-6cfe6add9             [.] collect<core::iter::adapters::GenericShunt<core::iter::adapters::map::Map<core::slice::iter::Iter<nanocode_backend_claude::agent::history::HistoryMessage>, nanocode_backend_claude_client::resumed_hashed::{closure_env#0}<nanocode_backend_claude::agent::history::HistoryMessage>>, core::result::Result<!, nanocode_backend_claude_client::ClaudeError>>, alloc::vec::Vec<nanocode_backend_claude_client::MessageDigests, alloc::alloc::Global>> (inlined)
+     0.31%     0.05%  [kernel.kallsyms]          [k] free_pgd_range
+     0.31%     0.00%  prof-6cfe6add9             [.] {async_fn#0} (inlined)
+     0.31%     0.23%  prof-6cfe6add9             [.] _RINvNtCs1Z8mQ8JSA9e_10serde_json3ser18format_escaped_strQINtNtCs5SeityxpVkl_5alloc3vec3VechENtB2_16CompactFormatterECs8uddhGKtlW_30nanocode_backend_claude_client
+     0.30%     0.11%  [kernel.kallsyms]          [k] obj_cgroup_charge
+     0.30%     0.00%  prof-6cfe6add9             [.] catch_unwind<core::task::poll::Poll<()>, core::panic::unwind_safe::AssertUnwindSafe<nanocode_executor::task::{impl#11}::run::{closure_env#0}<core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output=()> + core::marker::Send), alloc::alloc::Global>>>>> (inlined)
+     0.30%     0.01%  prof-6cfe6add9             [.] _RINvYQINtNtCs1Z8mQ8JSA9e_10serde_json3ser10SerializerQINtNtCs5SeityxpVkl_5alloc3vec3VechEENtNtCscNWtBSi5pSB_10serde_core3ser10Serializer11collect_seqRIBR_NtCs8uddhGKtlW_30nanocode_backend_claude_client12ContentBlockEEB2u_
+     0.30%     0.01%  [kernel.kallsyms]          [k] __sysvec_apic_timer_interrupt
+     0.30%     0.00%  prof-6cfe6add9             [.] {async_block#0} (inlined)
+     0.30%     0.01%  libc.so.6                  [.] open64
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

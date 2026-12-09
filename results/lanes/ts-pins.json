@@ -1,0 +1,8 @@
+{"harness": "nanocode", "driver": "ts", "version": "nanocode-ts@f2ed3e1eef89+sdk@86d51be91107", "nanocode_ts": "f2ed3e1eef89bb894169b3a4eb852fb351989565", "nanocode_sdk": "86d51be911079c38eabc40e5cb61bbc1e1c881d1",
+ "sdk_pinned": "86d51be911079c38eabc40e5cb61bbc1e1c881d1", "sdk_master_head": "a731c4569180f86a723b5f4c00c79a4514d3ad0c", "sdk_mode": "pinned", "nanocode_ts_dir": "/pg/ndb/src/ts-f2ed3e1eef89-sdk-pinned/nanocode-ts",
+ "workerd": "1.20261120.1", "rolldown": "1.2.15",
+ "durable_harness": "0.0.1-beta.6",
+ "world_local": "5.1.2",
+ "gates_wasm_bytes": 9956510, "gates_wasm_sha256": "2710b8b4378fa031",
+ "wasm_bytes": 23119261, "wasm_sha256": "946c546b7d9f6141",
+ "node": "v24.23.0", "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"}

@@ -1,0 +1,47 @@
+{
+ "bench_sha": "unknown",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,ts-driver,omp-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/all-1000-r3",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-38",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-04T07:59:24+00:00",
+ "drivers": {
+  "omp-driver": {
+   "harness": "omp",
+   "version": "19.4.3",
+   "package": "@oh-my-pi/pi-coding-agent",
+   "bun": "1.4.4",
+   "bun_revision": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+   "node_on_path": "v24.23.0",
+   "packages": {
+    "@oh-my-pi/pi-catalog": "19.4.3",
+    "@oh-my-pi/pi-tui": "19.4.3",
+    "@oh-my-pi/pi-agent-core": "19.4.3",
+    "@oh-my-pi/pi-wire": "19.4.3",
+    "@oh-my-pi/pi-natives-linux-x64": "19.4.3",
+    "@oh-my-pi/pi-coding-agent": "19.4.3",
+    "@oh-my-pi/omptype": "19.4.3",
+    "@oh-my-pi/pi-mnemopi": "19.4.3",
+    "@oh-my-pi/omp-stats": "19.4.3",
+    "@oh-my-pi/snapcompact": "19.4.3",
+    "@oh-my-pi/pi-utils": "19.4.3",
+    "@oh-my-pi/pi-ai": "19.4.3",
+    "@oh-my-pi/pi-natives": "19.4.3"
+   },
+   "bun_lock_sha256": "e509800d688c15b7ac9494c9f8cfb7dce9054d7a1f7cf807e9a63b6e7002dcea"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

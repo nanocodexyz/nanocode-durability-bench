@@ -1,0 +1,33 @@
+{
+ "bench_sha": "HEAD",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,allen-driver --base results/lanes/js.jsonl --base results/lanes/ts.jsonl --base results/lanes/core.jsonl",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4245P 6-Core Processor",
+  "vcpus": 12,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-02",
+  "mem_gib": 46.2
+ },
+ "date": "2026-12-04T06:12:00+00:00",
+ "drivers": {
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "76b955cbd5d1786297f7db97012e47253cab9fff",
+   "allen_ref": "main",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

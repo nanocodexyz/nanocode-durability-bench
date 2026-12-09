@@ -1,0 +1,5 @@
+# arm harness backend layout guarantee modes max_turns   (core-lane box-local adapter)
+nc-mem nanocode memory memory none run,idle,start 6400
+nc-rowstore-sqlite-process nanocode sqlite rowstore process run,resume,fsync,start 6400
+nc-rowstore-sqlite-strict nanocode sqlite rowstore strict run,resume,fsync,start 6400
+nc-jsonl-strict nanocode jsonl journal strict run,resume,fsync,start 6400

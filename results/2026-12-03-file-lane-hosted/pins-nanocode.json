@@ -1,0 +1,3 @@
+{"harness": "nanocode", "version": "2f7a319121b85e97d245b501be389e3b09f9b4cf", "nanocode": "2f7a319121b85e97d245b501be389e3b09f9b4cf", "nanocode_ref": "2f7a3191",
+ "bench": "9e554c3b68150a1a1155325f31b1232e68509f02", "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+ "sqlite": "rusqlite 0.38 bundled", "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"}

@@ -1,0 +1,20 @@
+{
+ "bench_sha": "9e554c3b68150a1a1155325f31b1232e68509f02",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 1,100,1000 --repeats 3 --modes run,resume,fsync,idle,start --base results/2026-12-03-file-lane-hosted/results.jsonl --out results/2026-12-03-file-lane-hosted-nc",
+ "host": {
+  "cpu": "AMD EPYC 9555 64-Core Processor",
+  "vcpus": 5,
+  "kernel": "6.18.56",
+  "governor": "n/a",
+  "box": "hosted-epyc-02",
+  "mem_gib": 14.3
+ },
+ "date": "2026-12-03T06:38:04+00:00",
+ "drivers": {},
+ "toolchain": {
+  "node": "v24.22.3",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

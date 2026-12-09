@@ -1,0 +1,62 @@
+{
+ "bench_sha": "80125bfd4a0c8bc175f50e9b82a2501b882c7496",
+ "command": "./bench.sh --drivers allen-driver,nanocode-driver,ts-driver --turns 1,100,1000 --repeats 3",
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-17",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-03T05:22:44+00:00",
+ "drivers": {
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "76b955cbd5d1786297f7db97012e47253cab9fff",
+   "allen_ref": "76b955cbd5d1786297f7db97012e47253cab9fff",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  },
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "ab54026834283add98343130f6dc6866ef7f1c05",
+   "nanocode": "ab54026834283add98343130f6dc6866ef7f1c05",
+   "nanocode_ref": "ab54026834283add98343130f6dc6866ef7f1c05",
+   "bench": "80125bfd4a0c8bc175f50e9b82a2501b882c7496",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  },
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@fa38e263d90c+sdk@961ef420f61a",
+   "nanocode_ts": "fa38e263d90cee8a27bb45d4e5e7aa047691fb31",
+   "nanocode_sdk": "961ef420f61a999c85cc61b620049c0a421d45c0",
+   "sdk_pinned": "961ef420f61a999c85cc61b620049c0a421d45c0",
+   "sdk_master_head": "ab54026834283add98343130f6dc6866ef7f1c05",
+   "sdk_mode": "pinned",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-fa38e263d90c-sdk-pinned/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.1-beta.6",
+   "world_local": "5.1.2",
+   "gates_wasm_bytes": 9987958,
+   "gates_wasm_sha256": "c1efefb82521668b",
+   "wasm_bytes": 23253903,
+   "wasm_sha256": "bae5005a36602735",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

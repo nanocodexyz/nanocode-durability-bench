@@ -1,0 +1,34 @@
+{
+ "bench_sha": "unknown",
+ "command": "./bench.sh --no-setup --no-build --drivers pi-driver --arms pi-do-mem,pi-do --turns 1000,5000,10000 --repeats 1 --modes run --timeout 1800 --out /home/ubuntu/ndb/results/2026-12-04-parity-10k-pinoser",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4245P 6-Core Processor",
+  "vcpus": 12,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-45",
+  "mem_gib": 46.2
+ },
+ "date": "2026-12-04T05:53:23+00:00",
+ "drivers": {
+  "pi-driver": {
+   "harness": "pi-durable",
+   "version": "1.7.0",
+   "pi-ai": "1.7.0",
+   "chord": "1.7.0",
+   "pi-schema": "1.7.0",
+   "workerd": "1.20261201.1",
+   "rolldown": "1.2.15",
+   "node": "v24.23.0",
+   "sqlite": "3.54.1"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

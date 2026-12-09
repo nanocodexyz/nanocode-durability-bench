@@ -1,0 +1,9 @@
+CPU(s):                                  12
+Model name:                              AMD EPYC 4245P 6-Core Processor
+CPU(s) scaling MHz:                      74%
+CPU max MHz:                             5484.0000
+CPU min MHz:                             600.0000
+6.8.0-151-generic
+powersave
+nvme0n1 SAMSUNG MZWL6960HFJA-00AW7 894.3G
+nvme1n1 SAMSUNG MZWL6960HFJA-00AW7 894.3G

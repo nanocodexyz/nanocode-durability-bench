@@ -1,0 +1,194 @@
+{
+ "date": "2026-12-04T16:33:38+00:00",
+ "dates": [
+  "2026-12-04T16:58:58+00:00",
+  "2026-12-04T17:11:40+00:00",
+  "2026-12-04T17:31:22+00:00",
+  "2026-12-04T17:28:45+00:00",
+  "2026-12-04T17:35:33+00:00",
+  "2026-12-04T16:33:38+00:00"
+ ],
+ "drivers": {
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "a13401b66986414b937924a8a5fa724d8232d1e3",
+   "nanocode": "a13401b66986414b937924a8a5fa724d8232d1e3",
+   "nanocode_ref": "a13401b66986414b937924a8a5fa724d8232d1e3",
+   "bench": "unknown",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "profile": "dist",
+   "allocator": "nanocode-heap",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  },
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@dba8150c5e48+sdk@2343708984bd",
+   "nanocode_ts": "dba8150c5e487478bc3e0ac15e111c5141e16134",
+   "nanocode_sdk": "2343708984bd596d067baddbb3c14180f1762411",
+   "sdk_pinned": "2343708984bd596d067baddbb3c14180f1762411",
+   "sdk_master_head": "a13401b66986414b937924a8a5fa724d8232d1e3",
+   "sdk_mode": "pinned",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-dba8150c5-sdk-pinned/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.2",
+   "world_local": "5.6.2",
+   "gates_wasm_bytes": 6517374,
+   "gates_wasm_sha256": "46ac40761c42b61a",
+   "wasm_bytes": 19671909,
+   "wasm_sha256": "9db8747992d9a260",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  }
+ },
+ "shards": [
+  {
+   "dir": "baremetal-epyc-33/all-1000-r3",
+   "box": "baremetal-epyc-33",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-33",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,ts-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/all-1000-r3",
+   "date": "2026-12-04T16:58:58+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "unknown",
+   "lines": 197,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-33/all-6400-r2",
+   "box": "baremetal-epyc-33",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-33",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,ts-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/all-6400-r2",
+   "date": "2026-12-04T17:11:40+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "unknown",
+   "lines": 17,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-33/nc2-1000-r3",
+   "box": "baremetal-epyc-33",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-33",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/nc2-1000-r3",
+   "date": "2026-12-04T17:31:22+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "unknown",
+   "lines": 241,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-33/nc2-6400-r1",
+   "box": "baremetal-epyc-33",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-33",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --drivers nanocode-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/nc2-6400-r1",
+   "date": "2026-12-04T17:28:45+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "unknown",
+   "lines": 29,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-33/nc2-6400-r2",
+   "box": "baremetal-epyc-33",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-33",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/nc2-6400-r2",
+   "date": "2026-12-04T17:35:33+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "unknown",
+   "lines": 19,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-33/ts-6400-r1",
+   "box": "baremetal-epyc-33",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-33",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --drivers ts-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/ts-6400-r1",
+   "date": "2026-12-04T16:33:38+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "unknown",
+   "lines": 22,
+   "dropped_drivers": []
+  }
+ ],
+ "commands": [
+  "baremetal-epyc-33: ./bench.sh --no-setup --no-build --drivers nanocode-driver,ts-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/all-1000-r3",
+  "baremetal-epyc-33: ./bench.sh --no-setup --no-build --drivers nanocode-driver,ts-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/all-6400-r2",
+  "baremetal-epyc-33: ./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/nc2-1000-r3",
+  "baremetal-epyc-33: ./bench.sh --no-setup --drivers nanocode-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/nc2-6400-r1",
+  "baremetal-epyc-33: ./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/nc2-6400-r2",
+  "baremetal-epyc-33: ./bench.sh --no-setup --drivers ts-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/ts-6400-r1"
+ ]
+}

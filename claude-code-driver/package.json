@@ -1,0 +1,9 @@
+{
+  "name": "claude-code-durability-driver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.336"
+  }
+}

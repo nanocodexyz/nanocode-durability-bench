@@ -1,0 +1,32 @@
+== q-after-nc-gatelog-sqlite-process-1000.stat
+            511.30 msec task-clock                       #    1.000 CPUs utilized             
+              2033      context-switches                 #    3.976 K/sec                     
+        4901060461      instructions                     #    1.78  insn per cycle            
+== q-after-nc-gatelog-sqlite-process-6400.stat
+           6954.09 msec task-clock                       #    1.001 CPUs utilized             
+             12986      context-switches                 #    1.867 K/sec                     
+       93262957081      instructions                     #    2.48  insn per cycle            
+== q-after-nc-mem-1000.stat
+            209.03 msec task-clock                       #    0.998 CPUs utilized             
+                 2      context-switches                 #    9.568 /sec                      
+        2969771954      instructions                     #    2.62  insn per cycle            
+== q-after-nc-mem-6400.stat
+           5042.88 msec task-clock                       #    0.999 CPUs utilized             
+                13      context-switches                 #    2.578 /sec                      
+       78713625601      instructions                     #    2.87  insn per cycle            
+== q-before-nc-gatelog-sqlite-process-1000.stat
+            544.04 msec task-clock                       #    1.001 CPUs utilized             
+              2030      context-switches                 #    3.731 K/sec                     
+        5247287775      instructions                     #    1.79  insn per cycle            
+== q-before-nc-gatelog-sqlite-process-6400.stat
+           7791.84 msec task-clock                       #    1.001 CPUs utilized             
+             12840      context-switches                 #    1.648 K/sec                     
+       98340736416      instructions                     #    2.33  insn per cycle            
+== q-before-nc-mem-1000.stat
+            205.64 msec task-clock                       #    0.997 CPUs utilized             
+                 4      context-switches                 #   19.452 /sec                      
+        3010810152      instructions                     #    2.69  insn per cycle            
+== q-before-nc-mem-6400.stat
+           4586.15 msec task-clock                       #    0.999 CPUs utilized             
+                 8      context-switches                 #    1.744 /sec                      
+       78533029641      instructions                     #    3.15  insn per cycle            

@@ -1,0 +1,11 @@
+# Read back after drop_caches before a cold resume (bench.sh), so cold read bytes count the store, not the runtime.
+/opt/node/bin/node
+/usr/local/bin/node
+do/node_modules/**
+.build/do-bundle/*
+/var/tmp/ndb/src/ts-*/nanocode-ts/dist/**
+/var/tmp/ndb/src/ts-*/nanocode-ts/node_modules/**
+common/*
+do/*.mjs
+vercel/*.mjs
+../workload-t/workload_t.mjs

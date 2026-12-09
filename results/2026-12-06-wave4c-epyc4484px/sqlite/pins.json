@@ -1,0 +1,35 @@
+{
+ "bench_sha": "unknown",
+ "command": "./bench.sh --out /home/ubuntu/out-sql/w --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-process --workload W --turns 1,10,100,1000,6400,10000 --repeats 3 --modes run,resume,fsync,idle,start --timeout 600",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-60",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-06T13:39:45+00:00",
+ "drivers": {
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "690196a0ae2acfd994bdee5d5ed269e94606de79",
+   "nanocode": "690196a0ae2acfd994bdee5d5ed269e94606de79",
+   "nanocode_ref": "690196a0ae2acfd994bdee5d5ed269e94606de79",
+   "bench": "unknown",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "profile": "dist",
+   "allocator": "nanocode-heap",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

@@ -1,0 +1,7 @@
+{
+  "hostname": "aws-epyc-02",
+  "kernel": "7.0.0-1018-aws",
+  "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+  "cpus": 96,
+  "mem_gib": 188.5
+}

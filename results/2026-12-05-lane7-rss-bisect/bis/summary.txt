@@ -1,0 +1,19 @@
+c19b480 299.7 fix(ts-driver): lift the Vercel cap, read retained heap on every arm, guard DO hangs (#154)
+good-endpoint rc=0
+bad-endpoint rc=1
+BIS-DONE Sat Dec 5 04:56:47 UTC 2026
+== restart Sat Dec  5 05:05:24 UTC 2026
+rss 169aa60 333.0 fix(ts-driver): match SNAPSHOT_READS entries only after the =
+rss bad-endpoint rc=1
+rss ffc045b 331.3 results: rerun nanocode 80a7d8a and nanocode-ts ac89b7d on 4484PX (#159)
+rss 1ba600e 299.1 feat(drivers): add Claude Code and Codex CLI durability drivers and bare-metal results (#120)
+rss 41269ef 301.4 results: rerun nanocode a13401b and nanocode-ts dba8150 on 4484PX (#157)
+rss 548d56b 333.6 docs(releases): record build-37c503f as the first gatelog_cells 2 reader (nanocode d44f3dd5) (#158)
+rss edbf9e7 332.4 feat(workload-t): add heavy parallel tool-calling durability benchmark (Workload T) and bare-metal results
+edbf9e770738b3258738fbb11ee33b9958f20881 is the first bad commit
+RSS-BIS-DONE Sat Dec  5 05:06:57 UTC 2026
+cold c19b480 310.5 fix(ts-driver): lift the Vercel cap, read retained heap on every arm, guard DO hangs (#154)
+cold 169aa60 269.6 fix(ts-driver): match SNAPSHOT_READS entries only after the =
+cold endpoints good=310.5 bad=269.6
+cold: no bench-side regression on box
+BIS-DONE Sat Dec 5 05:46:10 UTC 2026

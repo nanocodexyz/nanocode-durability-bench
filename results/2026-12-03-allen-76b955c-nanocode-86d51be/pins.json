@@ -1,0 +1,39 @@
+{
+ "bench_sha": "a93b1b3a40f36c766551c235d7aebdbc0c72163e",
+ "command": "./bench.sh --drivers allen-driver,nanocode-driver,pi-driver",
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-13",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-03T03:29:14+00:00",
+ "drivers": {
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "76b955cbd5d1786297f7db97012e47253cab9fff",
+   "allen_ref": "main",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  },
+  "nanocode-driver": {
+   "driver": "nanocode-driver",
+   "harness": "nanocode",
+   "version": "86d51be911079c38eabc40e5cb61bbc1e1c881d1",
+   "nc_ref": "master",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "adapter": "core-lane box-local adapter over the pre-SPEC CLI"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

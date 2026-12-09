@@ -1,0 +1,7 @@
+{
+  "hostname": "baremetal-epyc-49",
+  "kernel": "6.8.0-155-generic",
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "cpus": 24,
+  "mem_gib": 93.4
+}

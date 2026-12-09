@@ -1,0 +1,238 @@
+{
+ "wins": {
+  "strict/1": [
+   11,
+   2,
+   0
+  ],
+  "strict/100": [
+   10,
+   1,
+   0
+  ],
+  "strict/1000": [
+   8,
+   3,
+   0
+  ],
+  "strict/6400": [
+   7,
+   4,
+   0
+  ],
+  "process/1": [
+   8,
+   3,
+   1
+  ],
+  "process/100": [
+   9,
+   0,
+   1
+  ],
+  "process/1000": [
+   9,
+   0,
+   1
+  ],
+  "process/6400": [
+   7,
+   3,
+   0
+  ]
+ },
+ "losses": [
+  {
+   "cls": "strict",
+   "n": 1,
+   "key": "peak_rss",
+   "column": "peak RSS MB (client)",
+   "ours": 16.117,
+   "our_arm": "nc-gatelog-pg-strict",
+   "theirs": 8.086,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": 1.9931981202077667,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 1,
+   "key": "idle",
+   "column": "idle KiB/session",
+   "ours": 52.116,
+   "our_arm": "nc-gatelog-pg-strict",
+   "theirs": 20.62,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": 2.5274490785645005,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 100,
+   "key": "peak_rss",
+   "column": "peak RSS MB (client)",
+   "ours": 18.148,
+   "our_arm": "nc-gatelog-pg-strict",
+   "theirs": 9.703,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": 1.8703493764815007,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 1000,
+   "key": "overhead",
+   "column": "overhead ms/turn",
+   "ours": 0.12900000000000045,
+   "our_arm": "ts-do-gatelog",
+   "theirs": -0.07499999999999996,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": null,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 1000,
+   "key": "turn_mean",
+   "column": "turn ms (mean)",
+   "ours": 2.604,
+   "our_arm": "nc-gatelog-file-strict",
+   "theirs": 1.495,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": 1.7418060200668897,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 1000,
+   "key": "peak_rss",
+   "column": "peak RSS MB (client)",
+   "ours": 32.613,
+   "our_arm": "nc-gatelog-pg-strict",
+   "theirs": 19.762,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": 1.6502884323449043,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 6400,
+   "key": "overhead",
+   "column": "overhead ms/turn",
+   "ours": -3.5829999999999984,
+   "our_arm": "nc-gatelog-file-strict",
+   "theirs": -7.493,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": null,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 6400,
+   "key": "turn_mean",
+   "column": "turn ms (mean)",
+   "ours": 16.05,
+   "our_arm": "nc-gatelog-file-strict",
+   "theirs": 5.5105,
+   "their_arm": "pi-do",
+   "ratio": 2.912621359223301,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 6400,
+   "key": "resume_warm",
+   "column": "resume warm ms",
+   "ours": 152.432,
+   "our_arm": "ts-do-gatelog-ncsha",
+   "theirs": 149.8925,
+   "their_arm": "pi-sqlite-strict",
+   "ratio": 1.0169421418683389,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "strict",
+   "n": 6400,
+   "key": "peak_rss",
+   "column": "peak RSS MB (client)",
+   "ours": 115.959,
+   "our_arm": "nc-gatelog-pg-strict",
+   "theirs": 91.9785,
+   "their_arm": "allen-sqlite-strict",
+   "ratio": 1.2607185374843035,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "process",
+   "n": 1,
+   "key": "bytes_turn",
+   "column": "written/turn",
+   "ours": 147456.0,
+   "our_arm": "nc-gatelog-sqlite-process",
+   "theirs": 90112.0,
+   "their_arm": "omp-jsonl",
+   "ratio": 1.6363636363636365,
+   "owner": "SQLite (native)"
+  },
+  {
+   "cls": "process",
+   "n": 1,
+   "key": "disk",
+   "column": "disk after close",
+   "ours": 32768,
+   "our_arm": "nc-gatelog-sqlite-process",
+   "theirs": 5511,
+   "their_arm": "omp-jsonl",
+   "ratio": 5.945926329159862,
+   "owner": "SQLite (native)"
+  },
+  {
+   "cls": "process",
+   "n": 1,
+   "key": "idle",
+   "column": "idle KiB/session",
+   "ours": 52.112,
+   "our_arm": "nc-gatelog-pg-process",
+   "theirs": 50.64,
+   "their_arm": "pi-sqlite-process",
+   "ratio": 1.0290679304897314,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "process",
+   "n": 6400,
+   "key": "turn_mean",
+   "column": "turn ms (mean)",
+   "ours": 16.4005,
+   "our_arm": "nc-gatelog-pg-process",
+   "theirs": 6.004,
+   "their_arm": "pi-sqlite-process",
+   "ratio": 2.7315956029313795,
+   "owner": "gatelog core (writer / facts-only session)"
+  },
+  {
+   "cls": "process",
+   "n": 6400,
+   "key": "fsyncs_turn",
+   "column": "fsyncs/turn",
+   "ours": 0.0303125,
+   "our_arm": "nc-gatelog-sqlite-process",
+   "theirs": 0.0,
+   "their_arm": "pi-jsonl-process",
+   "ratio": null,
+   "owner": "SQLite (native)"
+  },
+  {
+   "cls": "process",
+   "n": 6400,
+   "key": "resume_warm",
+   "column": "resume warm ms",
+   "ours": 197.7035,
+   "our_arm": "nc-gatelog-sqlite-process",
+   "theirs": 156.893,
+   "their_arm": "omp-jsonl",
+   "ratio": 1.2601167674784726,
+   "owner": "gatelog core (writer / facts-only session)"
+  }
+ ]
+}

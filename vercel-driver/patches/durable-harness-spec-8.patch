@@ -1,0 +1,122 @@
+From 21f98694b95bf2d9af7bc4978a37f59aeb2df992 Mon Sep 17 00:00:00 2001
+From: Georgios Konstantopoulos <17802178+gakonst@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 22:45:04 +0000
+Subject: [PATCH] Create sessions at spec version 8 on Worlds that mint newer
+ runs
+
+---
+ .changeset/spec-8-runs.md                     |  5 +++
+ packages/harness-world/src/fence.ts           | 15 +++++++
+ packages/harness-world/src/sessions.ts        |  3 +-
+ .../harness-world/src/spec-version.test.ts    | 40 +++++++++++++++++++
+ 4 files changed, 62 insertions(+), 1 deletion(-)
+ create mode 100644 .changeset/spec-8-runs.md
+ create mode 100644 packages/harness-world/src/spec-version.test.ts
+
+diff --git a/.changeset/spec-8-runs.md b/.changeset/spec-8-runs.md
+new file mode 100644
+index 0000000..4d3001a
+--- /dev/null
++++ b/.changeset/spec-8-runs.md
+@@ -0,0 +1,5 @@
++---
++"durable-harness": patch
++---
++
++Sessions are created at spec version 8 on a World that mints newer runs by default. world-local 5.4 and later mint spec 10 runs, where a step's creation is recorded on its `step_started` alone; the session fold reads the `step_created` a spec 8 World commits ahead of a born-running intent, so on those runs every effect closed as `superseded` and the session failed after its restarts. A World that mints spec 8 or older keeps its own version.
+diff --git a/packages/harness-world/src/fence.ts b/packages/harness-world/src/fence.ts
+index b4a17f5..1cb81b4 100644
+--- a/packages/harness-world/src/fence.ts
++++ b/packages/harness-world/src/fence.ts
+@@ -44,6 +44,21 @@ export function inBandFenceSupported(world: World): boolean {
+   return (world.capabilities as { inBandFence?: unknown } | undefined)?.inBandFence === true;
+ }
+ 
++/**
++ * The newest spec version harness-world reads: 8 (`SPEC_VERSION_SUPPORTS_HOOK_FORCE_CLAIM`). A born-running intent is a
++ * `step_started` that carries its input, and the fold reads the `step_created` a spec 8 World commits ahead of it. A
++ * spec 9 run (`SPEC_VERSION_SINGLE_ORCHESTRATOR`) records such a step's creation on its `step_started` alone, so the
++ * fold would never see the intent: every effect would close as superseded and the session restart until it fails.
++ * Worlds that mint newer runs by default (world-local 5.6 mints spec 10) still accept runs at 8.
++ */
++export const HARNESS_SPEC_VERSION = 8;
++
++/** The spec version a session's run is created at on `world`: the World's, at most {@link HARNESS_SPEC_VERSION}. */
++export function runSpecVersion(world: Pick<World, 'specVersion'>): number {
++  const minted = world.specVersion;
++  return typeof minted === 'number' && minted < HARNESS_SPEC_VERSION ? minted : HARNESS_SPEC_VERSION;
++}
++
+ /** A run's fence counters, as a World reads them under its fence: the top slot allocated (`seq`) and the in-band count (`seqInBand`). */
+ export interface InBandCounters {
+   seq: number;
+diff --git a/packages/harness-world/src/sessions.ts b/packages/harness-world/src/sessions.ts
+index b7663db..2c74b10 100644
+--- a/packages/harness-world/src/sessions.ts
++++ b/packages/harness-world/src/sessions.ts
+@@ -17,6 +17,7 @@ import type { RunEnvelope, SubmissionPayload } from './fold.ts';
+ import { fireOwnerChaos, type OwnerMessage, ownerCheck } from './owners.ts';
+ import { harnessOf, workflowNameFor } from './names.ts';
+ import { EXECUTION_CONTEXT } from './queue.ts';
++import { runSpecVersion } from './fence.ts';
+ import { SessionLog } from './session-log.ts';
+ import { closeRunStreams, JsonLinesWriter, kernelStreamNames, liveStreamName, type TailEntry, type TailOptions, tailJsonLines, tailJsonLinesAt } from './streams.ts';
+ import { publishHint } from './hints.ts';
+@@ -586,7 +587,7 @@ export function durableSessions(
+       const deploymentId = await world.getDeploymentId();
+       await world.events.create(runId, {
+         eventType: 'run_created',
+-        specVersion: world.specVersion,
++        specVersion: runSpecVersion(world),
+         eventData: {
+           deploymentId,
+           workflowName,
+diff --git a/packages/harness-world/src/spec-version.test.ts b/packages/harness-world/src/spec-version.test.ts
+new file mode 100644
+index 0000000..9b56fb8
+--- /dev/null
++++ b/packages/harness-world/src/spec-version.test.ts
+@@ -0,0 +1,40 @@
++import { mkdtemp } from 'node:fs/promises';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import { createWorld, type LocalWorld } from '@workflow/world-local';
++import { afterEach, describe, expect, it } from 'vitest';
++import { HARNESS_SPEC_VERSION, runSpecVersion } from './fence.ts';
++import { durableSessions } from './index.ts';
++
++const worlds: LocalWorld[] = [];
++afterEach(async () => {
++  for (const w of worlds.splice(0)) await w.close?.();
++});
++
++async function runSpecOn(minted: number): Promise<number | undefined> {
++  const world = createWorld({ dataDir: await mkdtemp(join(tmpdir(), 'hw-spec-')), recoverActiveRuns: false });
++  worlds.push(world);
++  // What a World that mints newer runs by default reports (world-local 5.6 mints spec 10).
++  Object.assign(world, { specVersion: minted });
++  const sessions = durableSessions({ world, harness: { name: 'noop', drive: async () => {} } });
++  const { sessionId } = await sessions.start();
++  const all = await world.events.list({ runId: sessionId, pagination: { sortOrder: 'asc', limit: 10 }, resolveData: 'all' });
++  return all.data.find((e) => e.eventType === 'run_created')?.specVersion;
++}
++
++describe('the spec version a session is created at', () => {
++  it('is at most the newest one the fold reads', () => {
++    expect(runSpecVersion({ specVersion: 10 })).toBe(HARNESS_SPEC_VERSION);
++    expect(runSpecVersion({ specVersion: 9 })).toBe(HARNESS_SPEC_VERSION);
++    expect(runSpecVersion({ specVersion: 8 })).toBe(8);
++    expect(runSpecVersion({ specVersion: 6 })).toBe(6);
++  });
++
++  it('stays at 8 on a World that mints spec 10 runs', async () => {
++    expect(await runSpecOn(10)).toBe(HARNESS_SPEC_VERSION);
++  });
++
++  it("keeps an older World's own spec version", async () => {
++    expect(await runSpecOn(6)).toBe(6);
++  });
++});
+-- 
+2.43.0
+

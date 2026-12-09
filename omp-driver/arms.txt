@@ -1,0 +1,2 @@
+omp-mem omp memory memory none run,idle,start 6400
+omp-jsonl omp jsonl session-jsonl process run,resume,fsync,idle,start 6400

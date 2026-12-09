@@ -1,0 +1,153 @@
+{
+ "bench_sha": "c9832f73173aab71725921f11f9d0b1c1c659939",
+ "command": "./bench.sh --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/all-1000-r3",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-03",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-06T16:17:28+00:00",
+ "drivers": {
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "8d9ac00d70864c68a8bc191ddd51cb43073e338c",
+   "allen_ref": "main",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  },
+  "claude-code-driver": {
+   "harness": "claude-code",
+   "version": "2.1.336",
+   "package": "@anthropic-ai/claude-code",
+   "cli_version": "2.1.336 (Claude Code)",
+   "node": "v24.23.0"
+  },
+  "codex-driver": {
+   "harness": "codex",
+   "version": "0.174.0",
+   "package": "@openai/codex",
+   "cli_version": "codex-cli 0.174.0",
+   "node": "v24.23.0"
+  },
+  "fx-driver": {
+   "harness": "fx",
+   "version": "0.0.18",
+   "driver": "fx-driver",
+   "libfx": "0.0.18",
+   "libfx_api": "createFxAgent",
+   "native_addons": {
+    "@libfx/libfx-linux-x64-gnu": "0.0.18"
+   },
+   "workflow_world_local": "@workflow/world-local@5.1.1",
+   "backend_info": {
+    "surface": "agent",
+    "backend": "native",
+    "attempts": [
+     {
+      "backend": "native",
+      "available": true,
+      "reason": null
+     }
+    ]
+   },
+   "node": "24.23.0",
+   "v8": "13.6.233.17-node.66",
+   "npm": "11.21.3",
+   "platform": "linux-x64"
+  },
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "nanocode": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "nanocode_ref": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "bench": "c9832f73173aab71725921f11f9d0b1c1c659939",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "profile": "dist",
+   "allocator": "nanocode-heap",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  },
+  "omp-driver": {
+   "harness": "omp",
+   "version": "19.4.1",
+   "package": "@oh-my-pi/pi-coding-agent",
+   "bun": "1.4.4",
+   "bun_revision": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+   "node_on_path": "v24.23.0",
+   "packages": {
+    "@oh-my-pi/pi-utils": "19.4.1",
+    "@oh-my-pi/pi-tui": "19.4.1",
+    "@oh-my-pi/pi-natives-linux-x64": "19.4.1",
+    "@oh-my-pi/pi-coding-agent": "19.4.1",
+    "@oh-my-pi/pi-natives": "19.4.1",
+    "@oh-my-pi/omp-stats": "19.4.1",
+    "@oh-my-pi/snapcompact": "19.4.1",
+    "@oh-my-pi/pi-catalog": "19.4.1",
+    "@oh-my-pi/omptype": "19.4.1",
+    "@oh-my-pi/pi-agent-core": "19.4.1",
+    "@oh-my-pi/pi-wire": "19.4.1",
+    "@oh-my-pi/pi-ai": "19.4.1",
+    "@oh-my-pi/pi-mnemopi": "19.4.1"
+   },
+   "bun_lock_sha256": "3dd9fd46156fbfc507d7c9ac321083dece867d4120c6e55d654aad61cae73f7d"
+  },
+  "pi-driver": {
+   "harness": "pi-durable",
+   "version": "1.7.0",
+   "pi-ai": "1.7.0",
+   "chord": "1.7.0",
+   "pi-schema": "1.7.0",
+   "workerd": "1.20261201.1",
+   "rolldown": "1.2.15",
+   "node": "v24.23.0",
+   "sqlite": "3.54.1"
+  },
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@aadafdf35d54+sdk@48eee27151c6",
+   "nanocode_ts": "aadafdf35d54a0eb0e1a0141584a83eef90e3cbb",
+   "nanocode_sdk": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "sdk_pinned": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "sdk_master_head": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "sdk_mode": "pinned",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-aadafdf35d54-sdk-pinned/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.2",
+   "world_local": "5.6.2",
+   "gates_wasm_bytes": 6148040,
+   "gates_wasm_sha256": "195b0eefc5acb2bf",
+   "wasm_bytes": 18403685,
+   "wasm_sha256": "288e7ae0c1fca9a0",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "vercel-driver": {
+   "driver": "vercel-driver",
+   "harness": "nanocode",
+   "version": "nanocode-ts@aadafdf35d54+sdk@48eee27151c6",
+   "nanocode_ts": "aadafdf35d54a0eb0e1a0141584a83eef90e3cbb",
+   "nanocode_sdk": "48eee27151c6635838a654cefd952a88ef8f5a48",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-aadafdf35d54-sdk-pinned/nanocode-ts",
+   "pi_durable": "1.7.0",
+   "durable_harness_pi": "0.0.1-beta.6",
+   "world_local_pi": "5.1.2",
+   "node": "v24.23.0"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

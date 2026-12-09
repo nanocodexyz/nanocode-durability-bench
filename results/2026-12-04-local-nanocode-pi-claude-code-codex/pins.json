@@ -1,0 +1,48 @@
+{
+ "bench_sha": "7316ca10833b23be64fbc020563459dd0cf5403b",
+ "command": "bash bench.sh --no-setup --no-build --drivers claude-code-driver,codex-driver --turns 1,10,100,1000 --repeats 3 --modes run,resume,fsync,start && bash bench.sh --no-setup --no-build --drivers claude-code-driver,codex-driver --turns 6400 --repeats 1 --modes run,resume",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-10",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-04T05:53:00+00:00",
+ "drivers": {
+  "claude-code-driver": {
+   "harness": "claude-code",
+   "version": "2.1.336",
+   "package": "@anthropic-ai/claude-code",
+   "cli_version": "2.1.336 (Claude Code)",
+   "node": "v24.23.0"
+  },
+  "codex-driver": {
+   "harness": "codex",
+   "version": "0.174.0",
+   "package": "@openai/codex",
+   "cli_version": "codex-cli 0.174.0",
+   "node": "v24.23.0"
+  },
+  "pi-driver": {
+   "harness": "pi-durable",
+   "version": "1.7.0",
+   "pi-ai": "1.7.0",
+   "chord": "1.7.0",
+   "pi-schema": "1.7.0",
+   "workerd": "1.20261201.1",
+   "rolldown": "1.2.15",
+   "node": "v24.23.0",
+   "sqlite": "3.54.1"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

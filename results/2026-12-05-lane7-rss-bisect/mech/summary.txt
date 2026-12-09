@@ -1,0 +1,23 @@
+base rss 331.9 heap_total 15.84 heap 10.66
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "<string>", line 4, in <lambda>
+  File "/usr/lib/python3.12/statistics.py", line 617, in median
+    raise StatisticsError("no median for empty data")
+statistics.StatisticsError: no median for empty data
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/mech/B/results.jsonl'
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/mech/AB/results.jsonl'
+B rss 316.3 heap_total 15.04 heap 10.23
+A rss 329.46 heap_total 15.59 heap 10.63
+MECH-DONE
+C rss 328.89 heap_total 15.59 heap 10.64
+D rss 408.83 heap_total 17.04 heap 12.26
+MECH2-DONE
+P rss 302.65 heap_total 13.29 heap 9.86
+B2 rss 409.48 heap_total 16.79 heap 12.27
+D2 rss 310.06 heap_total 13.79 heap 9.68
+MECH3-DONE

@@ -1,0 +1,33 @@
+{
+ "bench_sha": "142f6a0f9508b1367735ea7d36da9f58af8380f5",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver,ts-driver,allen-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/all-6400-r2",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-37",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-05T13:05:54+00:00",
+ "drivers": {
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "8d9ac00d70864c68a8bc191ddd51cb43073e338c",
+   "allen_ref": "8d9ac00d70864c68a8bc191ddd51cb43073e338c",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

@@ -1,0 +1,12 @@
+before nc-mem 1000 2983145104,,instructions:u,211065404,100.00,, 211.07,msec,task-clock,211065404,100.00,0.998,CPUs utilized 1,,context-switches,211065404,100.00,4.738,/sec 
+before nc-gatelog-sqlite-strict 1000 4814848305,,instructions:u,559515887,100.00,, 559.52,msec,task-clock,559515887,100.00,0.952,CPUs utilized 3229,,context-switches,559515887,100.00,5.771,K/sec 
+before nc-gatelog-sqlite-process 1000 4816821000,,instructions:u,513595168,100.00,, 513.60,msec,task-clock,513595168,100.00,1.001,CPUs utilized 2031,,context-switches,513595168,100.00,3.954,K/sec 
+after nc-mem 1000 2884096687,,instructions:u,207161815,100.00,, 207.16,msec,task-clock,207161815,100.00,0.999,CPUs utilized 0,,context-switches,207161815,100.00,0.000,/sec 
+after nc-gatelog-sqlite-strict 1000 4288876633,,instructions:u,492478679,100.00,, 492.48,msec,task-clock,492478679,100.00,0.951,CPUs utilized 3227,,context-switches,492478679,100.00,6.553,K/sec 
+after nc-gatelog-sqlite-process 1000 4291640514,,instructions:u,500235598,100.00,, 500.24,msec,task-clock,500235598,100.00,1.001,CPUs utilized 2030,,context-switches,500235598,100.00,4.058,K/sec 
+before nc-mem 6400 77989806567,,instructions:u,4602591957,100.00,, 4602.59,msec,task-clock,4602591957,100.00,1.000,CPUs utilized 10,,context-switches,4602591957,100.00,2.173,/sec 
+before nc-gatelog-sqlite-strict 6400 91720051296,,instructions:u,6822219200,100.00,, 6822.22,msec,task-clock,6822219200,100.00,0.979,CPUs utilized 19960,,context-switches,6822219200,100.00,2.926,K/sec 
+before nc-gatelog-sqlite-process 6400 91745938452,,instructions:u,6792082221,100.00,, 6792.08,msec,task-clock,6792082221,100.00,1.001,CPUs utilized 12841,,context-switches,6792082221,100.00,1.891,K/sec 
+after nc-mem 6400 74037451177,,instructions:u,4374008605,100.00,, 4374.01,msec,task-clock,4374008605,100.00,1.000,CPUs utilized 16,,context-switches,4374008605,100.00,3.658,/sec 
+after nc-gatelog-sqlite-strict 6400 84966058095,,instructions:u,6375604560,100.00,, 6375.60,msec,task-clock,6375604560,100.00,0.978,CPUs utilized 19996,,context-switches,6375604560,100.00,3.136,K/sec 
+after nc-gatelog-sqlite-process 6400 84994991113,,instructions:u,6306831101,100.00,, 6306.83,msec,task-clock,6306831101,100.00,1.001,CPUs utilized 12832,,context-switches,6306831101,100.00,2.035,K/sec 

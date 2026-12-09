@@ -1,0 +1,6 @@
+{
+  "harness": "codex",
+  "version": "0.174.0",
+  "cli_version": "codex-cli 0.174.0",
+  "node": "v24.23.0"
+}

@@ -1,0 +1,20 @@
+{
+ "bench_sha": "8f3e3e64b3f8c840461166491a70b29673b8f11f",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --arms nc-gatelog-file-strict --turns 6400 --modes run,resume,fsync --repeats 1",
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-21",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-03T06:50:36+00:00",
+ "drivers": {},
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

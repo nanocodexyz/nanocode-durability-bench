@@ -1,0 +1,56 @@
+{
+ "bench_sha": "4173168ff92ae3d7c1ff6f7096bb4755efa4f029",
+ "command": "./bench.sh --no-setup --no-build --drivers ts-driver,vercel-driver --arms ts-do-mem,ts-do-gatelog,ts-do-gatelog-snap,ts-do-gatelog-v6w,ts-cf-worker-warm,ts-cf-worker-cold,ts-cf-worker-shards,ts-vercel-mem,ts-vercel-gatelog,vercel-nc-gatelog,vercel-nc-gatelog-nolive --turns 6400 --repeats 3 --timeout 2400 --out results/2026-12-04-lane7-e34a59f-ts",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 9554 64-Core Processor",
+  "vcpus": 5,
+  "kernel": "6.18.56",
+  "governor": "n/a",
+  "box": "hosted-epyc-03",
+  "mem_gib": 30.1
+ },
+ "date": "2026-12-04T17:34:36+00:00",
+ "drivers": {
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@e34a59f60c7e+sdk@57d8e806f1ae",
+   "nanocode_ts": "e34a59f60c7e351723af2c94783a2171dcd123e5",
+   "nanocode_sdk": "57d8e806f1ae317eb58b562efa08e748351870a6",
+   "sdk_pinned": "57d8e806f1ae317eb58b562efa08e748351870a6",
+   "sdk_master_head": "6fa954e68e53bba9e4168d1a21f18638e47715f0",
+   "sdk_mode": "pinned",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-e34a59f60c7e-sdk-pinned/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.2",
+   "world_local": "5.6.2",
+   "gates_wasm_bytes": 6528421,
+   "gates_wasm_sha256": "b9965dd98c93d0fc",
+   "wasm_bytes": 19607676,
+   "wasm_sha256": "1f8613c01678b14b",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "vercel-driver": {
+   "driver": "vercel-driver",
+   "harness": "nanocode",
+   "version": "nanocode-ts@e34a59f60c7e+sdk@57d8e806f1ae",
+   "nanocode_ts": "e34a59f60c7e351723af2c94783a2171dcd123e5",
+   "nanocode_sdk": "57d8e806f1ae317eb58b562efa08e748351870a6",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-e34a59f60c7e-sdk-pinned/nanocode-ts",
+   "pi_durable": "1.7.0",
+   "durable_harness_pi": "0.0.1-beta.6",
+   "world_local_pi": "5.1.2",
+   "node": "v24.23.0"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

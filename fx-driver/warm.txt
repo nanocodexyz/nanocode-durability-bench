@@ -1,0 +1,4 @@
+/opt/node/bin/node
+/usr/local/bin/node
+*.mjs
+node_modules/**

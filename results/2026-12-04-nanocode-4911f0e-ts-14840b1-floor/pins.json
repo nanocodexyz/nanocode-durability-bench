@@ -1,0 +1,97 @@
+{
+ "bench_sha": "48f68e3aa0cb44c065b08e2be2220f5bd2284596",
+ "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-process,nc-gatelog-pg-strict --turns 10,100,1000 --repeats 3 --modes run,resume,fsync,idle,start && ./bench.sh --no-setup --no-build --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-process,nc-gatelog-pg-strict --turns 6400 --repeats 3 --modes run,resume,fsync && ./bench.sh --no-setup --no-build --drivers allen-driver,omp-driver --arms allen-mem,allen-sqlite-strict,omp-mem,omp-jsonl --turns 10,1000 --repeats 3 --modes run,resume,fsync,idle,start && ./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-do-mem,ts-do-gatelog,ts-cf-worker-warm,ts-cf-worker-cold,ts-cf-worker-shards --turns 10,100,1000 --repeats 3 --modes run,resume,fsync,idle,start && ./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-do-mem,ts-do-gatelog,ts-cf-worker-warm,ts-cf-worker-shards --turns 6400 --repeats 3 --modes run,resume,fsync && ./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-cf-worker-cold --turns 6400 --repeats 1 --modes run,resume,fsync",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4245P 6-Core Processor",
+  "vcpus": 12,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-15",
+  "mem_gib": 46.2
+ },
+ "date": "2026-12-04T01:53:52+00:00",
+ "drivers": {
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "4911f0e1463796b4d80e56f1d6cb7c92d3ce8f87",
+   "nanocode": "4911f0e1463796b4d80e56f1d6cb7c92d3ce8f87",
+   "nanocode_ref": "4911f0e1463796b4d80e56f1d6cb7c92d3ce8f87",
+   "bench": "48f68e3aa0cb44c065b08e2be2220f5bd2284596",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "profile": "dist",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  },
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@14840b1f6eb8+sdk@4911f0e14637",
+   "nanocode_ts": "14840b1f6eb8608d90c0f0b8e0886c72b10d3be9",
+   "nanocode_sdk": "4911f0e1463796b4d80e56f1d6cb7c92d3ce8f87",
+   "sdk_pinned": "9f9801c14ca24291da8c9fa68e2fe70f55cb264f",
+   "sdk_master_head": "4911f0e1463796b4d80e56f1d6cb7c92d3ce8f87",
+   "sdk_mode": "4911f0e1463796b4d80e56f1d6cb7c92d3ce8f87",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-14840b1f6eb8-sdk-4911f0e14637/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.2",
+   "world_local": "5.6.2",
+   "gates_wasm_bytes": 7621036,
+   "gates_wasm_sha256": "6e690fdc011d9774",
+   "wasm_bytes": 22674549,
+   "wasm_sha256": "228bef1d4a566bfa",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "allen-driver": {
+   "driver": "allen-driver",
+   "harness": "allen",
+   "version": "76b955cbd5d1786297f7db97012e47253cab9fff",
+   "allen_ref": "main",
+   "repo": "https://github.com/National-Compute/allen",
+   "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+   "libsqlite3_sys": "0.40.0",
+   "sqlite": "bundled"
+  },
+  "omp-driver": {
+   "harness": "omp",
+   "version": "19.4.1",
+   "package": "@oh-my-pi/pi-coding-agent",
+   "bun": "1.4.4",
+   "bun_revision": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+   "node_on_path": "v24.23.0",
+   "packages": {
+    "@oh-my-pi/pi-coding-agent": "19.4.1",
+    "@oh-my-pi/pi-ai": "19.4.1",
+    "@oh-my-pi/pi-mnemopi": "19.4.1",
+    "@oh-my-pi/pi-natives-linux-x64": "19.4.1",
+    "@oh-my-pi/pi-wire": "19.4.1",
+    "@oh-my-pi/omptype": "19.4.1",
+    "@oh-my-pi/omp-stats": "19.4.1",
+    "@oh-my-pi/snapcompact": "19.4.1",
+    "@oh-my-pi/pi-catalog": "19.4.1",
+    "@oh-my-pi/pi-agent-core": "19.4.1",
+    "@oh-my-pi/pi-utils": "19.4.1",
+    "@oh-my-pi/pi-tui": "19.4.1",
+    "@oh-my-pi/pi-natives": "19.4.1"
+   },
+   "bun_lock_sha256": "3dd9fd46156fbfc507d7c9ac321083dece867d4120c6e55d654aad61cae73f7d"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ },
+ "commands": [
+  "./bench.sh --no-setup --no-build --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-process,nc-gatelog-pg-strict --turns 10,100,1000 --repeats 3 --modes run,resume,fsync,idle,start",
+  "./bench.sh --no-setup --no-build --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-process,nc-gatelog-pg-strict --turns 6400 --repeats 3 --modes run,resume,fsync",
+  "./bench.sh --no-setup --no-build --drivers allen-driver,omp-driver --arms allen-mem,allen-sqlite-strict,omp-mem,omp-jsonl --turns 10,1000 --repeats 3 --modes run,resume,fsync,idle,start",
+  "./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-do-mem,ts-do-gatelog,ts-cf-worker-warm,ts-cf-worker-cold,ts-cf-worker-shards --turns 10,100,1000 --repeats 3 --modes run,resume,fsync,idle,start",
+  "./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-do-mem,ts-do-gatelog,ts-cf-worker-warm,ts-cf-worker-shards --turns 6400 --repeats 3 --modes run,resume,fsync",
+  "./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-cf-worker-cold --turns 6400 --repeats 1 --modes run,resume,fsync"
+ ]
+}

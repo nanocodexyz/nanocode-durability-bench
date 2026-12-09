@@ -1,0 +1,22 @@
+{
+ "bench_sha": "c9832f73173aab71725921f11f9d0b1c1c659939",
+ "command": "./bench.sh --no-setup --no-build --drivers ts-driver --arms ts-vercel-mem,ts-do-mem --turns 6400 --repeats 1 --modes run --work /var/tmp/ndb/work-head --out /home/ubuntu/out/tsmem-6400-r1",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-03",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-06T18:17:33+00:00",
+ "drivers": {},
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

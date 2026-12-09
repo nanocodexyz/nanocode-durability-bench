@@ -1,0 +1,228 @@
+{
+  "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "os": "linux",
+    "os_version": "6.8.0-151-generic",
+    "arch": "x86_64",
+    "rustc_version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "profile": "release-opt3",
+    "binary_bytes": 11090536,
+    "stripped_binary_bytes": 8976136,
+    "allen_types_wasm32_rlib_bytes": null,
+    "allen_policy_wasm32_rlib_bytes": null
+  },
+  "latency": [
+    {
+      "name": "layer0_policy_budget_effect",
+      "description": "StaticPolicyGate::authorize + verify_permit + BudgetSnapshot::evaluate + EffectMachine Claim->Observe",
+      "iterations": 2000,
+      "warmup": 200,
+      "p50_us": 0.18,
+      "p95_us": 0.24,
+      "p99_us": 0.241,
+      "p99_9_us": 0.251,
+      "mean_us": 0.188442,
+      "min_us": 0.17,
+      "max_us": 0.261,
+      "ops_per_sec": 5306672.61013999
+    },
+    {
+      "name": "sse_wire_decode_allen_model",
+      "description": "allen_model::MultiProtocolHttpProvider chunked SSE decode over loopback HTTP (AnthropicMessages / OpenAiResponses)",
+      "iterations": 2000,
+      "warmup": 200,
+      "p50_us": 104.281,
+      "p95_us": 116.14,
+      "p99_us": 133.4519,
+      "p99_9_us": 149.13211499999997,
+      "mean_us": 99.18492350000001,
+      "min_us": 77.296,
+      "max_us": 151.815,
+      "ops_per_sec": 10082.177459157892
+    },
+    {
+      "name": "sse_chunk_scan_layer0",
+      "description": "allen_policy::policy_codec::SseMetadataAccumulator incremental split-chunk SSE metadata decode",
+      "iterations": 2000,
+      "warmup": 200,
+      "p50_us": 2.856,
+      "p95_us": 4.328,
+      "p99_us": 4.45811,
+      "p99_9_us": 7.063109999999997,
+      "mean_us": 3.0160675,
+      "min_us": 2.755,
+      "max_us": 10.88,
+      "ops_per_sec": 331557.5662679963
+    },
+    {
+      "name": "turn_loop_in_memory",
+      "description": "allen_runtime::SessionRuntime::run_once with InMemoryStore + ScriptedProvider",
+      "iterations": 2000,
+      "warmup": 200,
+      "p50_us": 7.824,
+      "p95_us": 8.01505,
+      "p99_us": 8.679209999999998,
+      "p99_9_us": 16.25152099999999,
+      "mean_us": 7.87049,
+      "min_us": 7.564,
+      "max_us": 21.611,
+      "ops_per_sec": 127056.89226464934
+    },
+    {
+      "name": "sqlite_step_commit_wal",
+      "description": "SqliteAgentStore::commit_step (WAL + PRAGMA synchronous=FULL + BEGIN IMMEDIATE + CAS + entry + spend + receipt)",
+      "iterations": 2000,
+      "warmup": 200,
+      "p50_us": 159.881,
+      "p95_us": 242.70555,
+      "p99_us": 488.57482999999996,
+      "p99_9_us": 609.0678129999998,
+      "mean_us": 175.8503025,
+      "min_us": 139.192,
+      "max_us": 677.856,
+      "ops_per_sec": 5686.654988836314
+    },
+    {
+      "name": "os_fsync_baseline",
+      "description": "512-byte file write_all + File::sync_data() in the same temp directory (APFS F_FULLFSYNC on macOS)",
+      "iterations": 2000,
+      "warmup": 200,
+      "p50_us": 72.797,
+      "p95_us": 89.3885,
+      "p99_us": 100.93670999999999,
+      "p99_9_us": 124.79421699999979,
+      "mean_us": 76.01351600000001,
+      "min_us": 62.458,
+      "max_us": 151.205,
+      "ops_per_sec": 13155.555125222729
+    }
+  ],
+  "cold_start": [
+    {
+      "name": "Allen 1 session (InMemory child)",
+      "command": "allen-bench --cold-start-worker",
+      "trials": 5,
+      "median_ms": 1.731188,
+      "min_ms": 1.5577919999999998,
+      "max_ms": 2.070427,
+      "trials_ms": [
+        1.802543,
+        1.682046,
+        2.070427,
+        1.5577919999999998,
+        1.731188
+      ],
+      "rss_main_kib": 6568,
+      "rss_tree_kib": 6568,
+      "rss_trials_kib": [
+        6568,
+        6456,
+        6612,
+        6404,
+        6672
+      ]
+    }
+  ],
+  "rss": {
+    "baseline_kib": 5016,
+    "per_session_kib_at_1000": 27.736,
+    "points": [
+      {
+        "label": "Allen baseline (0 sessions)",
+        "category": "allen_in_memory",
+        "sessions": 0,
+        "rss_kib": 5016,
+        "rss_mib": 4.8984375,
+        "trials_kib": [
+          5172,
+          4808,
+          5016
+        ]
+      },
+      {
+        "label": "Allen 1 session (InMemory)",
+        "category": "allen_in_memory",
+        "sessions": 1,
+        "rss_kib": 6480,
+        "rss_mib": 6.328125,
+        "trials_kib": [
+          6472,
+          6480,
+          6556
+        ]
+      },
+      {
+        "label": "Allen 10 sessions (InMemory)",
+        "category": "allen_in_memory",
+        "sessions": 10,
+        "rss_kib": 6992,
+        "rss_mib": 6.828125,
+        "trials_kib": [
+          7168,
+          6992,
+          6884
+        ]
+      },
+      {
+        "label": "Allen 100 sessions (InMemory)",
+        "category": "allen_in_memory",
+        "sessions": 100,
+        "rss_kib": 9488,
+        "rss_mib": 9.265625,
+        "trials_kib": [
+          9256,
+          9488,
+          9512
+        ]
+      },
+      {
+        "label": "Allen 1000 sessions (InMemory)",
+        "category": "allen_in_memory",
+        "sessions": 1000,
+        "rss_kib": 32752,
+        "rss_mib": 31.984375,
+        "trials_kib": [
+          32688,
+          32752,
+          32828
+        ]
+      },
+      {
+        "label": "Allen 100 sessions (SQLite WAL)",
+        "category": "allen_sqlite_wal",
+        "sessions": 100,
+        "rss_kib": 10944,
+        "rss_mib": 10.6875,
+        "trials_kib": [
+          11072,
+          10944,
+          10924
+        ]
+      },
+      {
+        "label": "Python 3.13 + asyncio (bare interpreter floor, 0 sessions)",
+        "category": "bare_interpreter_floor",
+        "sessions": 0,
+        "rss_kib": 19872,
+        "rss_mib": 19.40625,
+        "trials_kib": [
+          19844,
+          19872,
+          19876
+        ]
+      },
+      {
+        "label": "Node.js v24 (bare interpreter floor, 0 sessions)",
+        "category": "bare_interpreter_floor",
+        "sessions": 0,
+        "rss_kib": 46008,
+        "rss_mib": 44.9296875,
+        "trials_kib": [
+          46008,
+          45976,
+          46008
+        ]
+      }
+    ]
+  }
+}

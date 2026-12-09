@@ -1,0 +1,22 @@
+{
+ "bench_sha": "unknown",
+ "command": "./bench.sh --arms ts-vercel-mem,ts-vercel-journal,ts-vercel-gatelog --drivers ts-driver --no-setup --no-build --turns 1,100,1000 --repeats 3 --out /home/ubuntu/outv/all-1000-r3",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-05",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-06T09:38:15+00:00",
+ "drivers": {},
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

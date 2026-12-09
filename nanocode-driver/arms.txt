@@ -1,0 +1,6 @@
+# arm harness backend layout guarantee modes max_turns
+nc-mem nanocode memory memory none run,fsync,idle,start 10000
+nc-gatelog-sqlite-strict nanocode sqlite gatelog strict run,resume,fsync,idle,start,crash 10000
+nc-gatelog-sqlite-process nanocode sqlite gatelog process run,resume,fsync,idle,start,crash 10000
+nc-gatelog-pg-strict nanocode postgres gatelog_log strict run,resume,fsync,idle,start,crash 10000
+nc-gatelog-pg-process nanocode postgres gatelog_log process run,resume,fsync,idle,start,crash 10000

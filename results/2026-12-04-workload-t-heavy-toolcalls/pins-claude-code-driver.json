@@ -1,0 +1,6 @@
+{
+  "harness": "claude-code",
+  "version": "2.1.336",
+  "cli_version": "2.1.336 (Claude Code)",
+  "node": "v24.23.0"
+}

@@ -1,0 +1,60 @@
+     9.94%  [.] _RINvNtCsiNekjdl96nZ_4core3ptr9drop_glueSNtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent7history14HistoryMessageEBI_                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   -      -            
+            |          
+             --9.93%--_RINvNtCsiNekjdl96nZ_4core3ptr9drop_glueSNtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent7history14HistoryMessageEBI_
+                       |          
+                       |--4.43%--_RINvNtCsiNekjdl96nZ_4core3ptr9drop_glueINtNtCs5SeityxpVkl_5alloc3vec3VecNtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent7history14HistoryMessageEEB1e_
+                       |          |          
+                       |           --4.43%--_RNvMsn_NtCs5SeityxpVkl_5alloc4syncINtB5_3ArcINtNtB7_3vec3VecNtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent7history14HistoryMessageEE9drop_slowB12_
+                       |                     |          
+                       |                     |--2.94%--_RNvMsn_NtCs5SeityxpVkl_5alloc4syncINtB5_3ArcNtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent4keep11KeptRequestE9drop_slowBM_
+                       |                     |          _RNvMsn_NtCs5SeityxpVkl_5alloc4syncINtB5_3ArcINtNtCsiNekjdl96nZ_4core6option6OptionIBx_NtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent4keep11KeptRequestEEE9drop_slowB1s_
+                       |                     |          _RNvMNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent4keepNtB4_5State4keep
+                       |                     |          _RNCNvNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent7request16request_response0B7_
+                       |                     |          _RNvXs1_NtCsbbWOwLZG9b7_12nanocode_sys3pinINtB5_6ScopedNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtBY_5State16request_response0NtNtCs1TRZsxQlMvJ_14nanocode_trace4span4SpanENtNtNtCsiNekjdl96nZ_4core6future6future6Future4pollB10_
+                       |                     |          _RNvXs0_NtNtCsgrhhk1STYda_13nanocode_http5layer6originINtB5_6ScopedNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB1a_5State17observed_response0ENtNtNtCsiNekjdl96nZ_4core6future6future6Future4pollB1c_
+                       |                     |          _RNCNvNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent6rounds10run_rounds0B7_
+                       |                     |          _RNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB7_5State10run_locked0B9_
+                       |                     |          _RNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB7_5State8run_held0B9_
+                       |                     |          _RNvXs_NtNtCsiNekjdl96nZ_4core6future6futureINtNtB8_3pin3PinQNCNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB16_5State3run00ENtB4_6Future4pollB18_
+                       |                     |          _RNvXso_NtNtCsiNekjdl96nZ_4core5panic11unwind_safeINtB5_16AssertUnwindSafeNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB1h_5State3run0ENtNtNtB9_6future6future6Future4pollB1j_
+                       |                     |          _RNvXs1_NtCsbbWOwLZG9b7_12nanocode_sys3pinINtB5_6ScopedNCNCNvNtCs535bO3c6Pws_23nanocode_backend_claude5agent10start_turn0s1_0NtNtCs1TRZsxQlMvJ_14nanocode_trace4span4SpanENtNtNtCsiNekjdl96nZ_4core6future6future6Future4pollBY_
+                       |                     |          _RNvXs9_NtCsc5Xtn2KfSB6_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs7QBYVYJTbFx_30nanocode_backend_claude_client
+                       |                     |          _RNvMs_NtCsc5Xtn2KfSB6_17nanocode_executor7runtimeNtB4_6Shared9run_queue
+                       |                     |          _RINvMs6_NtCsc5Xtn2KfSB6_17nanocode_executor7runtimeNtB6_6Handle15block_on_pinnedINtNtCsiNekjdl96nZ_4core6result6ResultuNtNtCs5SeityxpVkl_5alloc6string6StringEECskYm2Trz7QH3_15nanocode_driver
+                       |                     |          _RNvCskYm2Trz7QH3_15nanocode_driver4main
+                       |                     |          _RINvNtNtCs6dJFaLZZr4u_3std3sys9backtrace28___rust_begin_short_backtraceFENtNtB6_7process8ExitCodeB19_ECskYm2Trz7QH3_15nanocode_driver
+                       |                     |          _RNCINvNtCs6dJFaLZZr4u_3std2rt10lang_startNtNtB6_7process8ExitCodeE0CskYm2Trz7QH3_15nanocode_driver
+                       |                     |          _RNvNtCs6dJFaLZZr4u_3std2rt19lang_start_internal
+                       |                     |          _RINvNtCs6dJFaLZZr4u_3std2rt10lang_startNtNtB4_7process8ExitCodeECskYm2Trz7QH3_15nanocode_driver
+                       |                     |          0x7c233d82a1ca
+                       |                     |          __libc_start_main
+                       |                     |          _start
+                       |                     |          
+                       |                      --1.49%--_RNvMNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent4sideNtB4_5State15keep_side_spare
+                       |                                _RNCNvNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent6rounds10run_rounds0B7_
+                       |                                _RNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB7_5State10run_locked0B9_
+                       |                                _RNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB7_5State8run_held0B9_
+                       |                                _RNvXs_NtNtCsiNekjdl96nZ_4core6future6futureINtNtB8_3pin3PinQNCNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB16_5State3run00ENtB4_6Future4pollB18_
+                       |                                _RNvXso_NtNtCsiNekjdl96nZ_4core5panic11unwind_safeINtB5_16AssertUnwindSafeNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB1h_5State3run0ENtNtNtB9_6future6future6Future4pollB1j_
+                       |                                _RNvXs1_NtCsbbWOwLZG9b7_12nanocode_sys3pinINtB5_6ScopedNCNCNvNtCs535bO3c6Pws_23nanocode_backend_claude5agent10start_turn0s1_0NtNtCs1TRZsxQlMvJ_14nanocode_trace4span4SpanENtNtNtCsiNekjdl96nZ_4core6future6future6Future4pollBY_
+                       |                                _RNvXs9_NtCsc5Xtn2KfSB6_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs7QBYVYJTbFx_30nanocode_backend_claude_client
+                       |                                _RNvMs_NtCsc5Xtn2KfSB6_17nanocode_executor7runtimeNtB4_6Shared9run_queue
+                       |                                _RINvMs6_NtCsc5Xtn2KfSB6_17nanocode_executor7runtimeNtB6_6Handle15block_on_pinnedINtNtCsiNekjdl96nZ_4core6result6ResultuNtNtCs5SeityxpVkl_5alloc6string6StringEECskYm2Trz7QH3_15nanocode_driver
+                       |                                _RNvCskYm2Trz7QH3_15nanocode_driver4main
+                       |                                _RINvNtNtCs6dJFaLZZr4u_3std3sys9backtrace28___rust_begin_short_backtraceFENtNtB6_7process8ExitCodeB19_ECskYm2Trz7QH3_15nanocode_driver
+                       |                                _RNCINvNtCs6dJFaLZZr4u_3std2rt10lang_startNtNtB6_7process8ExitCodeE0CskYm2Trz7QH3_15nanocode_driver
+                       |                                _RNvNtCs6dJFaLZZr4u_3std2rt19lang_start_internal
+                       |                                _RINvNtCs6dJFaLZZr4u_3std2rt10lang_startNtNtB4_7process8ExitCodeECskYm2Trz7QH3_15nanocode_driver
+                       |                                0x7c233d82a1ca
+                       |                                __libc_start_main
+                       |                                _start
+                       |          
+                       |--2.77%--_RINvNtCsiNekjdl96nZ_4core3ptr9drop_glueINtNtCs5SeityxpVkl_5alloc3vec3VecNtNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent7history14HistoryMessageEEB1e_
+                       |          |          
+                       |          |--1.44%--_RNCNvNtNtCs535bO3c6Pws_23nanocode_backend_claude5agent6rounds10run_rounds0B7_
+                       |          |          _RNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB7_5State10run_locked0B9_
+                       |          |          _RNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB7_5State8run_held0B9_
+                       |          |          _RNvXs_NtNtCsiNekjdl96nZ_4core6future6futureINtNtB8_3pin3PinQNCNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB16_5State3run00ENtB4_6Future4pollB18_
+                       |          |          _RNvXso_NtNtCsiNekjdl96nZ_4core5panic11unwind_safeINtB5_16AssertUnwindSafeNCNvMsx_NtCs535bO3c6Pws_23nanocode_backend_claude5agentNtB1h_5State3run0ENtNtNtB9_6future6future6Future4pollB1j_
+                       |          |          _RNvXs1_NtCsbbWOwLZG9b7_12nanocode_sys3pinINtB5_6ScopedNCNCNvNtCs535bO3c6Pws_23nanocode_backend_claude5agent10start_turn0s1_0NtNtCs1TRZsxQlMvJ_14nanocode_trace4span4SpanENtNtNtCsiNekjdl96nZ_4core6future6future6Future4pollBY_
+                       |          |          _RNvXs9_NtCsc5Xtn2KfSB6_17nanocode_executor4taskINtB5_4TaskINtNtCsiNekjdl96nZ_4core3pin3PinINtNtCs5SeityxpVkl_5alloc5boxed3BoxDNtNtNtBZ_6future6future6Futurep6OutputuNtNtBZ_6marker4SendEL_EEENtB5_8Runnable3runCs7QBYVYJTbFx_30nanocode_backend_claude_client

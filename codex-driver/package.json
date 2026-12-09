@@ -1,0 +1,9 @@
+{
+  "name": "codex-durability-driver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@openai/codex": "0.174.0"
+  }
+}

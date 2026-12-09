@@ -1,0 +1,44 @@
+{
+ "bench_sha": "169aa60ca1522dad9acfb42cef30a499c3670b93",
+ "command": "./bench.sh --no-setup --drivers ts-driver --arms ts-do-mem,ts-do-gatelog,ts-do-gatelog-snap,ts-do-gatelog-v6w,ts-cf-worker-warm,ts-cf-worker-cold,ts-cf-worker-shards --turns 1,100,1000,3200,6400 --repeats 3 --timeout 2400 --out results/2026-12-04-lane7-23c1133-ts",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 9554 64-Core Processor",
+  "vcpus": 5,
+  "kernel": "6.18.56",
+  "governor": "n/a",
+  "box": "hosted-epyc-03",
+  "mem_gib": 30.1
+ },
+ "date": "2026-12-04T22:53:03+00:00",
+ "drivers": {
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@23c113395765+sdk@e84873e3dff5",
+   "nanocode_ts": "23c113395765e8136539ec803f33d27d065ad8e5",
+   "nanocode_sdk": "e84873e3dff52be5255194896d84a3187bf7a509",
+   "sdk_pinned": "e84873e3dff52be5255194896d84a3187bf7a509",
+   "sdk_master_head": "8271d468d4179c171a7a4394f50c50bc51d99c04",
+   "sdk_mode": "pinned",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-23c113395765-sdk-pinned/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.2",
+   "world_local": "5.6.2",
+   "gates_wasm_bytes": 6584078,
+   "gates_wasm_sha256": "ef9ba937838894aa",
+   "wasm_bytes": 19865583,
+   "wasm_sha256": "9ad4e29110782462",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

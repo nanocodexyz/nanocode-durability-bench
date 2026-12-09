@@ -1,0 +1,195 @@
+{
+ "date": "2026-12-03T18:40:08+00:00",
+ "dates": [
+  "2026-12-03T18:40:08+00:00",
+  "2026-12-03T18:44:48+00:00",
+  "2026-12-03T18:46:48+00:00",
+  "2026-12-03T18:49:06+00:00",
+  "2026-12-03T19:04:59+00:00",
+  "2026-12-03T19:07:24+00:00"
+ ],
+ "drivers": {
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "6c80f59481130760dd298a6e0a9ec2a0788bc8bb",
+   "nanocode": "6c80f59481130760dd298a6e0a9ec2a0788bc8bb",
+   "nanocode_ref": "6c80f59481130760dd298a6e0a9ec2a0788bc8bb",
+   "bench": "b8209ff",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  },
+  "omp-driver": {
+   "harness": "omp",
+   "version": "19.4.2",
+   "package": "@oh-my-pi/pi-coding-agent",
+   "bun": "1.4.4",
+   "bun_revision": "38afee6c84fcf48c0edb2466aa4b27d287a59c30",
+   "node_on_path": "v24.23.0",
+   "packages": {
+    "@oh-my-pi/pi-utils": "19.4.2",
+    "@oh-my-pi/pi-coding-agent": "19.4.2",
+    "@oh-my-pi/snapcompact": "19.4.2",
+    "@oh-my-pi/pi-mnemopi": "19.4.2",
+    "@oh-my-pi/pi-wire": "19.4.2",
+    "@oh-my-pi/pi-ai": "19.4.2",
+    "@oh-my-pi/pi-tui": "19.4.2",
+    "@oh-my-pi/pi-catalog": "19.4.2",
+    "@oh-my-pi/omptype": "19.4.2",
+    "@oh-my-pi/pi-natives-linux-x64": "19.4.2",
+    "@oh-my-pi/omp-stats": "19.4.2",
+    "@oh-my-pi/pi-agent-core": "19.4.2",
+    "@oh-my-pi/pi-natives": "19.4.2"
+   },
+   "bun_lock_sha256": "67156e2dddc4dc34ffe532401be13e2a83f8739264544899a3a2e6605bcf5ec4"
+  }
+ },
+ "shards": [
+  {
+   "dir": "baremetal-epyc-41/nc-6400-r1",
+   "box": "baremetal-epyc-41",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-41",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --drivers nanocode-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/nc-6400-r1",
+   "date": "2026-12-03T18:40:08+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "b8209ff",
+   "lines": 23,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-41/nc-1000-r3",
+   "box": "baremetal-epyc-41",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-41",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/nc-1000-r3",
+   "date": "2026-12-03T18:44:48+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "b8209ff",
+   "lines": 191,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-41/nc-6400-r2",
+   "box": "baremetal-epyc-41",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-41",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/nc-6400-r2",
+   "date": "2026-12-03T18:46:48+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "b8209ff",
+   "lines": 15,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-41/omp-6400-r1",
+   "box": "baremetal-epyc-41",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-41",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --drivers omp-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/omp-6400-r1",
+   "date": "2026-12-03T18:49:06+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "b8209ff",
+   "lines": 4,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-41/omp-1000-r3",
+   "box": "baremetal-epyc-41",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-41",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers omp-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/omp-1000-r3",
+   "date": "2026-12-03T19:04:59+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "b8209ff",
+   "lines": 38,
+   "dropped_drivers": []
+  },
+  {
+   "dir": "baremetal-epyc-41/omp-6400-r2",
+   "box": "baremetal-epyc-41",
+   "host": {
+    "cpu": "AMD EPYC 4484PX 12-Core Processor",
+    "vcpus": 24,
+    "kernel": "6.8.0-151-generic",
+    "governor": "powersave",
+    "box": "baremetal-epyc-41",
+    "mem_gib": 93.4
+   },
+   "command": "./bench.sh --no-setup --no-build --drivers omp-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/omp-6400-r2",
+   "date": "2026-12-03T19:07:24+00:00",
+   "toolchain": {
+    "node": "v24.23.0",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+    "strace": "strace -- version 6.8"
+   },
+   "bench_sha": "b8209ff",
+   "lines": 3,
+   "dropped_drivers": []
+  }
+ ],
+ "commands": [
+  "baremetal-epyc-41: ./bench.sh --drivers nanocode-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/nc-6400-r1",
+  "baremetal-epyc-41: ./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/nc-1000-r3",
+  "baremetal-epyc-41: ./bench.sh --no-setup --no-build --drivers nanocode-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/nc-6400-r2",
+  "baremetal-epyc-41: ./bench.sh --no-setup --drivers omp-driver --turns 6400 --repeats 1 --modes run,resume,fsync --out /home/ubuntu/out/omp-6400-r1",
+  "baremetal-epyc-41: ./bench.sh --no-setup --no-build --drivers omp-driver --turns 1,100,1000 --repeats 3 --out /home/ubuntu/out/omp-1000-r3",
+  "baremetal-epyc-41: ./bench.sh --no-setup --no-build --drivers omp-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/out/omp-6400-r2"
+ ]
+}

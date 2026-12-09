@@ -1,0 +1,9 @@
+{"harness": "nanocode", "driver": "ts", "version": "nanocode-ts@6f0db6ee6dea+sdk@9cd3ce15474d", "nanocode_ts": "6f0db6ee6dea79388d135194ae00cd93d8673cea", "nanocode_sdk": "9cd3ce15474d0d2dddf30a1f2b58d905a9f95272",
+ "sdk_pinned": "9cd3ce15474d0d2dddf30a1f2b58d905a9f95272", "sdk_master_head": "31862c0b8d3b1990936c95be77d3d87f62e1f0d4", "sdk_mode": "pinned", "nanocode_ts_dir": "/var/tmp/ndb/src/ts-6f0db6ee6dea-sdk-pinned/nanocode-ts",
+ "workerd": "1.20261120.1", "rolldown": "1.2.15",
+ "durable_harness": "0.0.2",
+ "world_local": "5.6.2",
+ "gates_wasm_bytes": 6144141, "gates_wasm_sha256": "58df1a5f6d285475",
+ "wasm_bytes": 16613503, "wasm_sha256": "0c13429a99e7db7e",
+ "wasm_fingerprint": "f4ba0afb0dcf1f861676", "wasm_from": "https://github.com/nanocodexyz/nanocode-ts/releases/download/wasm-f4ba0afb0dcf1f861676/nanocode-wasm-f4ba0afb0dcf1f861676.tgz",
+ "node": "v24.23.0", "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"}

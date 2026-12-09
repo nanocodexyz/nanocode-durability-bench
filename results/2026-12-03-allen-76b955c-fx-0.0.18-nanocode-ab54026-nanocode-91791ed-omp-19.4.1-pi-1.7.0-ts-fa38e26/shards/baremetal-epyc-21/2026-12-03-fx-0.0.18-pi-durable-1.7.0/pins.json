@@ -1,0 +1,58 @@
+{
+ "bench_sha": "80125bfd4a0c8bc175f50e9b82a2501b882c7496",
+ "command": "./bench.sh --drivers pi-driver,fx-driver,omp-driver --turns 1,100,1000 --repeats 3",
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-151-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-21",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-03T05:51:43+00:00",
+ "drivers": {
+  "fx-driver": {
+   "harness": "fx",
+   "version": "0.0.18",
+   "driver": "fx-driver",
+   "libfx": "0.0.18",
+   "libfx_api": "createFxAgent",
+   "native_addons": {
+    "@libfx/libfx-linux-x64-gnu": "0.0.18"
+   },
+   "workflow_world_local": "@workflow/world-local@5.1.1",
+   "backend_info": {
+    "surface": "agent",
+    "backend": "native",
+    "attempts": [
+     {
+      "backend": "native",
+      "available": true,
+      "reason": null
+     }
+    ]
+   },
+   "node": "24.23.0",
+   "v8": "13.6.233.17-node.66",
+   "npm": "11.21.3",
+   "platform": "linux-x64"
+  },
+  "pi-driver": {
+   "harness": "pi-durable",
+   "version": "1.7.0",
+   "pi-ai": "1.7.0",
+   "chord": "1.7.0",
+   "pi-schema": "1.7.0",
+   "workerd": "1.20261201.1",
+   "rolldown": "1.2.15",
+   "node": "v24.23.0",
+   "sqlite": "3.54.1"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

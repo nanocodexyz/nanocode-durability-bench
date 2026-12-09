@@ -1,0 +1,25 @@
+// Bytes the cell's processes ask to write to regular files, by where the file lives: under the arm's work directory
+// ($1 inode, $2 kernel dev) as durable log bytes, under the temp directory ($3, $4) as client temp bytes. Every write
+// path (write, pwrite, writev, pwritev, io_uring, splice) passes rw_verify_area; mmap stores do not (SQLite's -shm).
+// Files directly in a bundle/ or idle-workerd/ directory are the Durable Object code and config the DO drivers copy
+// into the work directory before workerd starts, not store writes.
+kfunc:vmlinux:rw_verify_area /args->read_write == 1/ {
+  $f = args->file;
+  if (($f->f_inode->i_mode & 0xf000) != 0x8000) { return; }
+  $d = $f->f_path.dentry;
+  $p = str($d->d_parent->d_name.name);
+  if ($p == "bundle" || $p == "idle-workerd") { return; }
+  $c = 0;
+  unroll(24) {
+    if ($c == 0) {
+      $i = $d->d_inode->i_ino;
+      $v = $d->d_sb->s_dev;
+      if ($i == $1 && $v == $2) { $c = 1; }
+      else if ($i == $3 && $v == $4) { $c = 2; }
+      $d = $d->d_parent;
+    }
+  }
+  if ($c == 1) { @log = sum(args->count); @logw = count(); }
+  if ($c == 2) { @tmp = sum(args->count); @tmpw = count(); }
+}
+BEGIN { printf("ready\n"); }

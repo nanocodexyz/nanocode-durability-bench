@@ -1,0 +1,8 @@
+# arm harness backend layout guarantee modes max_turns
+pi-mem pi-durable memory memory none run,idle,start 10000
+pi-sqlite-process pi-durable sqlite pi-durable-sqlite-wal-normal process run,resume,fsync,idle,start 10000
+pi-sqlite-strict pi-durable sqlite pi-durable-sqlite-wal-full strict run,resume,fsync,idle,start 10000
+pi-jsonl-process pi-durable jsonl pi-durable-jsonl process run,resume,fsync,idle,start 10000
+pi-jsonl-strict pi-durable jsonl pi-durable-jsonl-fsync strict run,resume,fsync,idle,start 10000
+pi-do-mem pi-durable memory do-memory none run,idle,start 10000
+pi-do pi-durable do pi-durable-do-sqlite strict run,resume,fsync,idle,start 10000

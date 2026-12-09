@@ -1,0 +1,1 @@
+{"name":"pi-bench","type":"module","private":true,"dependencies":{"@earendil-works/chord":"^1.7.0","@earendil-works/pi-agent-core":"^1.7.0","@earendil-works/pi-ai":"^1.7.0","@earendil-works/pi-durable":"^1.7.0","@workflow/world-local":"^5.1.2","durable-harness":"^0.0.1-beta.6"},"overrides":{"durable-harness":{"ws@>=8.0.0 <8.23.0":"8.23.1"}}}

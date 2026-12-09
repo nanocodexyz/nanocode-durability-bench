@@ -1,0 +1,30 @@
+{
+ "bench_sha": "unknown",
+ "command": "./bench.sh --no-setup --no-build --drivers claude-code-driver --turns 6400 --repeats 1 --repeat-offset 1 --modes run,resume --out /home/ubuntu/cc/all-6400-r2",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "vcpus": 24,
+  "kernel": "6.8.0-155-generic",
+  "governor": "powersave",
+  "box": "baremetal-epyc-14",
+  "mem_gib": 93.4
+ },
+ "date": "2026-12-05T18:59:47+00:00",
+ "drivers": {
+  "claude-code-driver": {
+   "harness": "claude-code",
+   "version": "2.1.337",
+   "package": "@anthropic-ai/claude-code",
+   "cli_version": "2.1.337 (Claude Code)",
+   "node": "v24.23.0"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

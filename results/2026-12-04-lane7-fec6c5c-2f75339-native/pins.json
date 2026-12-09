@@ -1,0 +1,67 @@
+{
+ "bench_sha": "a22a2dacb0372446f923b4dfd1222bd11adc6b62",
+ "command": "./bench.sh --no-setup --drivers nanocode-driver,ts-driver,vercel-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-sqlite-strict-nosnap,nc-gatelog-sqlite-process,nc-gatelog-block-strict,nc-gatelog-block-process,nc-gatelog-pg-strict,nc-gatelog-pg-process --turns 1,100,1000,3200,6400 --repeats 3 --timeout 2400 --out results/2026-12-04-lane7-fec6c5c-2f75339-native",
+ "workload": "W",
+ "compact_every": null,
+ "host": {
+  "cpu": "AMD EPYC 9554 64-Core Processor",
+  "vcpus": 5,
+  "kernel": "6.18.56",
+  "governor": "n/a",
+  "box": "hosted-epyc-03",
+  "mem_gib": 30.1
+ },
+ "date": "2026-12-04T10:30:25+00:00",
+ "drivers": {
+  "nanocode": {
+   "harness": "nanocode",
+   "version": "fec6c5c8643f9717623260e10b51823df7ac4274",
+   "nanocode": "fec6c5c8643f9717623260e10b51823df7ac4274",
+   "nanocode_ref": "fec6c5c8643f9717623260e10b51823df7ac4274",
+   "bench": "a22a2dacb0372446f923b4dfd1222bd11adc6b62",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "profile": "dist",
+   "sqlite": "rusqlite 0.38 bundled",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)"
+  },
+  "ts": {
+   "harness": "nanocode",
+   "driver": "ts",
+   "version": "nanocode-ts@2f753392cdde+sdk@c1b90d997b0a",
+   "nanocode_ts": "2f753392cdde715efb06ee08f06ff5a812fc7f49",
+   "nanocode_sdk": "c1b90d997b0a52e6c0a4819919f93f2979fa85e0",
+   "sdk_pinned": "c1b90d997b0a52e6c0a4819919f93f2979fa85e0",
+   "sdk_master_head": "fec6c5c8643f9717623260e10b51823df7ac4274",
+   "sdk_mode": "pinned",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-2f753392cdde-sdk-pinned/nanocode-ts",
+   "workerd": "1.20261120.1",
+   "rolldown": "1.2.15",
+   "durable_harness": "0.0.2",
+   "world_local": "5.6.2",
+   "gates_wasm_bytes": 6428126,
+   "gates_wasm_sha256": "3342a87cd65cf1ea",
+   "wasm_bytes": 21763354,
+   "wasm_sha256": "8e8c024783511d87",
+   "node": "v24.23.0",
+   "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "vercel-driver": {
+   "driver": "vercel-driver",
+   "harness": "nanocode",
+   "version": "nanocode-ts@2f753392cdde+sdk@c1b90d997b0a",
+   "nanocode_ts": "2f753392cdde715efb06ee08f06ff5a812fc7f49",
+   "nanocode_sdk": "c1b90d997b0a52e6c0a4819919f93f2979fa85e0",
+   "nanocode_ts_dir": "/var/tmp/ndb/src/ts-2f753392cdde-sdk-pinned/nanocode-ts",
+   "pi_durable": "1.7.0",
+   "durable_harness_pi": "0.0.1-beta.6",
+   "world_local_pi": "5.1.2",
+   "node": "v24.23.0"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "strace": "strace -- version 6.8"
+ }
+}

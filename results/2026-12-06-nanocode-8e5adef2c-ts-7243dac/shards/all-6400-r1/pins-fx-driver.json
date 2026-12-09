@@ -1,0 +1,26 @@
+{
+  "harness": "fx",
+  "version": "0.0.18",
+  "driver": "fx-driver",
+  "libfx": "0.0.18",
+  "libfx_api": "createFxAgent",
+  "native_addons": {
+    "@libfx/libfx-linux-x64-gnu": "0.0.18"
+  },
+  "workflow_world_local": "@workflow/world-local@5.1.1",
+  "backend_info": {
+    "surface": "agent",
+    "backend": "native",
+    "attempts": [
+      {
+        "backend": "native",
+        "available": true,
+        "reason": null
+      }
+    ]
+  },
+  "node": "24.23.0",
+  "v8": "13.6.233.17-node.66",
+  "npm": "11.21.3",
+  "platform": "linux-x64"
+}

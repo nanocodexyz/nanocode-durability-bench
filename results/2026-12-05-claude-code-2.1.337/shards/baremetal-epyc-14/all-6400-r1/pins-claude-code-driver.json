@@ -1,0 +1,7 @@
+{
+  "harness": "claude-code",
+  "version": "2.1.337",
+  "package": "@anthropic-ai/claude-code",
+  "cli_version": "2.1.337 (Claude Code)",
+  "node": "v24.23.0"
+}

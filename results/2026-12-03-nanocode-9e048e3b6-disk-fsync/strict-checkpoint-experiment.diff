@@ -1,0 +1,33 @@
+diff --git a/crates/integrations/store-sqlite/src/lib.rs b/crates/integrations/store-sqlite/src/lib.rs
+index aa01b283b..0313efc20 100644
+--- a/crates/integrations/store-sqlite/src/lib.rs
++++ b/crates/integrations/store-sqlite/src/lib.rs
+@@ -25,12 +25,7 @@ use rusqlite::{
+     types::{Value, ValueRef},
+ };
+ 
+-const fn wal_checkpoint(synchronous: Synchronous) -> &'static str {
+-    match synchronous {
+-        Synchronous::Full => "PRAGMA wal_autocheckpoint = 128",
+-        Synchronous::Normal => "PRAGMA wal_autocheckpoint = 0",
+-    }
+-}
++const WAL_CHECKPOINT: &str = "PRAGMA wal_autocheckpoint = 0";
+ 
+ const PAGE_SIZE: &str = "PRAGMA page_size = 1024";
+ 
+@@ -157,12 +152,8 @@ impl Sqlite {
+             .map_err(backend)?;
+         connection.execute_batch(PAGE_SIZE).map_err(backend)?;
+         connection.query_row(WAL, [], |_| Ok(())).map_err(backend)?;
+-        connection
+-            .execute_batch(wal_checkpoint(synchronous))
+-            .map_err(backend)?;
+-        if synchronous == Synchronous::Normal {
+-            connection.wal_hook(Some(wal_frames));
+-        }
++        connection.execute_batch(WAL_CHECKPOINT).map_err(backend)?;
++        connection.wal_hook(Some(wal_frames));
+         let length = connection
+             .limit(Limit::SQLITE_LIMIT_LENGTH)
+             .map_err(backend)?;

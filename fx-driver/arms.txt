@@ -1,0 +1,2 @@
+fx-mem fx memory memory none run,idle,start 1000
+fx-durable fx files world-local process run,resume,fsync,idle,start 100

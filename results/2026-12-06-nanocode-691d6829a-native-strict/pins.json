@@ -1,0 +1,46 @@
+{
+ "bench": "7580def268a78c39a10260f80fe43d833ad0cbfb",
+ "box": "baremetal-epyc-04",
+ "drivers": {
+  "nanocode": {
+   "allocator": "nanocode-heap",
+   "bench": "7580def268a78c39a10260f80fe43d833ad0cbfb",
+   "harness": "nanocode",
+   "nanocode": "691d6829a7fb97da26128a9e3af923f9966b6c53",
+   "nanocode_ref": "691d6829a7fb97da26128a9e3af923f9966b6c53",
+   "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+   "profile": "dist",
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "sqlite": "rusqlite 0.38 bundled",
+   "version": "691d6829a7fb97da26128a9e3af923f9966b6c53"
+  }
+ },
+ "host": {
+  "box": "baremetal-epyc-04",
+  "cpu": "AMD EPYC 4484PX 12-Core Processor",
+  "governor": "powersave",
+  "kernel": "6.8.0-155-generic",
+  "mem_gib": 93.4,
+  "vcpus": 24
+ },
+ "nanocode": "691d6829a7fb97da26128a9e3af923f9966b6c53",
+ "nanocode_sdk": "pinned",
+ "steps": {
+  "nchead-1000-r3": {
+   "bench_sha": "7580def268a78c39a10260f80fe43d833ad0cbfb",
+   "command": "./bench.sh --no-setup --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-pg-strict --turns 1000 --repeats 3 --modes run,resume --out /home/ubuntu/out/nchead-1000-r3",
+   "date": "2026-12-07T00:12:29+00:00"
+  },
+  "nchead-6400-r1": {
+   "bench_sha": "7580def268a78c39a10260f80fe43d833ad0cbfb",
+   "command": "./bench.sh --no-setup --no-build --drivers nanocode-driver --arms nc-mem,nc-gatelog-sqlite-strict,nc-gatelog-pg-strict --turns 6400 --repeats 1 --modes run,resume --out /home/ubuntu/out/nchead-6400-r1",
+   "date": "2026-12-07T00:12:54+00:00"
+  }
+ },
+ "toolchain": {
+  "node": "v24.23.0",
+  "postgres": "postgres (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "strace": "strace -- version 6.8"
+ }
+}
