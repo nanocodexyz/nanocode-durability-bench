@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "workload": "W",
+  "turns_tested": [
+    10,
+    100,
+    250,
+    1000
+  ],
+  "do_sqlite_value_limit_bytes": 8000000,
+  "arms": {
+    "ts-do-gatelog": {
+      "repo": "nanocodexyz/nanocode-ts",
+      "release": "build-cd370a0",
+      "workerd": "1.20261120.1"
+    },
+    "pi-do": {
+      "package": "@earendil-works/pi-durable",
+      "version": "1.8.0",
+      "workerd": "1.20261201.1"
+    },
+    "tardigrade-do": {
+      "repo": "clavia-labs/tardigrade",
+      "commit": "2b65ce2c6b",
+      "package": "tardie",
+      "version": "0.61.0",
+      "effect": "4.1.2",
+      "workerd": "1.20261201.1"
+    },
+    "fx-durable": {
+      "package": "libfx",
+      "version": "0.0.18",
+      "world": "@workflow/world-local@5.1.1",
+      "note": "N=1000 DNF: quadratic checkpoint growth + hard 1,024-turn FX_JOURNAL_TOO_LARGE ceiling"
+    }
+  },
+  "bench_sha": "e30ce73",
+  "tardigrade_1000_turn_batch_latency_ms": {
+    "turns_26_50": 25.3,
+    "turns_476_500": 60.8,
+    "turns_976_1000": 145.2
+  }
+}
