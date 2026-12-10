@@ -7,6 +7,7 @@ import * as Blobs from "nanocode-dist/cloudflare/internal/Blobs.js";
 import * as Checkpoints from "nanocode-dist/cloudflare/internal/Checkpoints.js";
 import * as Sql from "nanocode-dist/cloudflare/Sql.js";
 import wasm from "./nanocode_wasm.wasm";
+import resumeWasm from "./nanocode_resume.wasm";
 import { MODEL, parseRoundT, respond, respondT } from "../common/claude-mock.mjs";
 import { createMemBlobs, createMemShard, noopSqlHost } from "../common/mem-shard.mjs";
 import { TOOLS_T, promptText, toolOutput } from "../common/workload.mjs";
@@ -125,6 +126,7 @@ export class Obj extends DurableObject {
 				memory_budget: Sql.valueLimitBytes,
 				published() {},
 				resume: true,
+				resume_module: resumeWasm,
 				wake() {},
 			});
 		}
@@ -154,8 +156,9 @@ export class Obj extends DurableObject {
 		const before = this.state.requests;
 		const id = "turn-" + at;
 		const runtime = this.runtime;
-		const pendingBefore = (await runtime.pending(SCOPE)).length;
+		let pendingBefore = 0;
 		if (body.resume_existing) {
+			pendingBefore = (await runtime.pending(SCOPE)).length;
 			if (pendingBefore === 0) {
 				const metrics = this.memory || !this.meter ? ZERO_METRICS : { ...this.meter.take(), ...this.meter.limits() };
 				return { at, skipped_lost_turn: true, pending_before: 0, requests: 0, wasm_bytes: runtime.memoryBytes, ...metrics };
@@ -180,6 +183,7 @@ export class Obj extends DurableObject {
 	async idle() {
 		if (!this.runtime) throw new Error("not open");
 		const runtime = this.runtime;
+		if (this.config?.snapshots) await runtime.snapshot({ gates: 96 });
 		this.runtime = null;
 		await runtime.dispose();
 		return this.meter.take();
