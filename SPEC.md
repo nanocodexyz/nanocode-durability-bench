@@ -3,6 +3,15 @@
 One workload, one machine class, one command. Every driver implements exactly this; `bench.sh` runs every driver's
 arms and `scoreboard.py` writes SCOREBOARD.md from the JSON lines.
 
+## Fairness, Compaction Parity, Transport & Billing Disclosure
+
+To prevent cross-regime comparison artifacts or unattributed harness overhead:
+
+1. **Mandatory 200K-token auto-compaction parity (Workload W):** Every driver's mock model reports `ceil(request_bytes / 4)` input tokens against a `200,000`-token context window, returns the provider's native HTTP 400 overflow error past 200K tokens, and answers compaction requests with the canonical 600 B summary. Never compare uncompacted runs (`compactions == 0` at `N >= 1,000`) against compacted runs (`compactions > 0`); both `scoreboard.py` and `scripts/check_regressions.py` reject mixed compaction regimes by default. Every driver emits `compactions`, `model_requests`, `overflows`, and `max_input_tokens`.
+2. **Transport disclosure:** Stock CLI drivers (`claude-code-driver`, `codex-driver`) communicate over real `127.0.0.1` loopback HTTP sockets. In-process SDK drivers (`nanocode-driver`, `ts-driver`, `pi-driver`, `allen-driver`) invoke their mock provider in-process (`pi-driver` also runs `JSON.stringify({ model, messages })` when `PI_SERIALIZE_BODY=1`, reported separately as `serialize_ms_mean`). `nanocode-driver` supports `BENCH_TRANSPORT=loopback` (real `127.0.0.1` HTTP/1.1 mock server using Nanocode's default HTTP client) alongside `BENCH_TRANSPORT=inproc` and records `transport` in every JSONL row.
+3. **Tool execution parity & paired persistence overhead:** In Workload W, in-process drivers (`nanocode-driver`, `ts-driver`, `pi-driver`, `allen-driver`) execute an in-memory `read` tool stub, `claude-code-driver` executes Claude Code's built-in `Read` tool (`fs.readFileSync`), and `codex-driver` executes Codex's built-in `exec_command` (`cat docs/settlement-notes.txt`, spawning a subprocess per turn). Always inspect paired persistence overhead (`durable - mem`) alongside raw `turn_ms_mean` to isolate storage overhead from tool-dispatch differences.
+4. **Cloud billing disclosure (`$/1M turns`):** Cloudflare Durable Object rows (`ᵃ`) model hibernated DO billing during the 10 s LLM wait (active wall-clock during `turn_ms + resume_ms` + per-request + per-row writes/reads + storage). Native, Postgres, and Vercel rows model resident container RAM across `10 s LLM wait + turn_ms + resume_ms` plus active CPU, disk storage, and write/WAL I/O.
+
 ## Workload W (matched, all harnesses)
 
 One session, N turns, N in {1, 10, 100, 1000, 6400}. Each turn: user prompt (200 B) -> mock model call #1 returns one

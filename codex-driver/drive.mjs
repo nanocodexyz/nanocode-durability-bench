@@ -191,7 +191,7 @@ const id = (extra) => ({
 // O(1) streaming mock OpenAI Responses API server
 function startMockServer() {
   const TAIL_BYTES = 16384;
-  const state = { requests: 0, normalRequests: 0, round: 0, turn: 0, onFirstRequest: null };
+  const state = { requests: 0, normalRequests: 0, compactions: 0, overflows: 0, maxInputTokens: 0, round: 0, turn: 0, onFirstRequest: null };
   const writeTextResponse = (ev, respId, itemId, text, inputTokens) => {
     const item = { id: itemId, type: "message", status: "in_progress", role: "assistant", content: [] };
     ev("response.output_item.added", { output_index: 0, item });
@@ -240,7 +240,9 @@ function startMockServer() {
         cb();
       }
       const inputTokens = Math.ceil(requestBytes / 4);
+      if (inputTokens > state.maxInputTokens) state.maxInputTokens = inputTokens;
       if (inputTokens > CONTEXT_WINDOW_TOKENS) {
+        state.overflows++;
         res.writeHead(400, { "content-type": "application/json" });
         res.end(CONTEXT_LENGTH_EXCEEDED);
         return;
@@ -250,6 +252,7 @@ function startMockServer() {
       const itemId = "item_cx_" + state.requests;
       const callId = "call_cx_" + state.requests;
       if (req.url.includes("/responses/compact")) {
+        state.compactions++;
         res.writeHead(200, { "content-type": "application/json" });
         res.end(JSON.stringify({
           id: "cmp_cx_" + state.requests,
@@ -266,6 +269,7 @@ function startMockServer() {
       });
       const tailStr = tail.toString("utf8");
       if (tailStr.includes('"tools":[]') || tailStr.includes("CONTEXT CHECKPOINT COMPACTION")) {
+        state.compactions++;
         writeTextResponse(ev, respId, itemId, COMPACT_SUMMARY, inputTokens);
         res.end();
         return;
@@ -470,6 +474,9 @@ try {
       peak_rss_mb: hwm,
       main_to_ready_ms: readyMs,
       model_requests: mock.requests,
+      compactions: mock.compactions,
+      overflows: mock.overflows,
+      max_input_tokens: mock.maxInputTokens,
     }));
   } else if (mode === "resume") {
     if (spec.ephemeral) throw new Error("resume requires a durable arm");
