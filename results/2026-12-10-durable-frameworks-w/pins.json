@@ -11,7 +11,8 @@
   "arms": {
     "ts-do-gatelog": {
       "repo": "nanocodexyz/nanocode-ts",
-      "release": "build-cd370a0",
+      "release": "build-ab844bb",
+      "split_resume_wasm": true,
       "workerd": "1.20261120.1"
     },
     "pi-do": {
@@ -34,7 +35,7 @@
       "note": "N=1000 DNF: quadratic checkpoint growth + hard 1,024-turn FX_JOURNAL_TOO_LARGE ceiling"
     }
   },
-  "bench_sha": "e30ce73",
+  "bench_sha": "388cf64",
   "tardigrade_1000_turn_batch_latency_ms": {
     "turns_26_50": 25.3,
     "turns_476_500": 60.8,
