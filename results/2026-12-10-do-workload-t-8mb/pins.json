@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "workload": "T",
+  "turns": 250,
+  "tool_calls_total": 6000,
+  "do_sqlite_value_limit_bytes": 8000000,
+  "do_sqlite_value_limit_source": "https://developers.cloudflare.com/durable-objects/platform/limits (8 MB maximum string, BLOB, or table row size)",
+  "pi_durable": "1.8.0",
+  "pi_workerd": "1.20261201.1",
+  "nanocode_ts": "build-cd370a0",
+  "nanocode_ts_tarball": "https://github.com/nanocodexyz/nanocode-ts/releases/download/build-cd370a0/nanocode-ts-cd370a0.tgz",
+  "ts_workerd": "1.20261120.1",
+  "bench_sha": "e30ce73",
+  "notes": {
+    "pi_lossless_with_spikes": "With DO value limit raised to Cloudflare real 8 MB limit (8,000,000 B), workerd accepted the 2,544,370 B value on turn 9 with 0 SQLITE_TOOBIG violations; pi-durable 1.8.0 with the 16 MiB LOSSLESS_LIMITS driver override instead stopped on turn 9 with a 200K mock-model context overflow (657,740 tokens > 200,000 maximum). Removing the driver LOSSLESS_LIMITS override (pi default output truncation) or removing the synthetic 2.4 MiB spikes allows pi-durable 1.8.0 to complete all 250 turns cleanly."
+  }
+}

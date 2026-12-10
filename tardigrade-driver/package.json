@@ -1,0 +1,11 @@
+{
+  "name": "tardigrade-driver",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "effect": "4.1.2",
+    "tardie": "0.61.0",
+    "esbuild": "0.28.2",
+    "workerd": "1.20261201.1"
+  }
+}
