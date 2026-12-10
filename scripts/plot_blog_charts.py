@@ -237,7 +237,7 @@ def plot_fig1_resume(out_dir: Path):
         lbl = f"{c:.1f} / {w:.1f} ms" if not math.isnan(w) else f"{c:.0f} ms cold"
         ax2.text(max(c, 0 if math.isnan(w) else w) * 1.15, i, lbl, va="center", ha="left", fontsize=6.9, color=DARK)
 
-    fig.text(0.035, 0.088, "*All bars from one pinned run (2026-12-06): Pi SQLite ties Nanocode PG on cold resume, and Pi DO (47.3 ms) beats Nanocode DO monolithic WASM\n(115.3 ms cold / 132.0 ms full turn). Wave 12 at 10K turns: SQLite 17.7 ms, PG 31.3 ms, DO 123 ms.", fontfamily=MONO, fontsize=6.3, color=MUTED, parse_math=False)
+    fig.text(0.035, 0.088, "*All bars from one pinned run (2026-12-06, monolithic WASM DO: 115.3 ms vs. Pi DO 47.3 ms). Shipped split-WASM (nanocode_resume.wasm, 200.6 KB in PR #275)\ncuts DO cold reopen to 28.0 ms median at 6,400 turns (warm 1st turn 37.9 ms; 2.2x faster than Pi DO 61–66 ms on matched hardware). Wave 12 @ 10K: SQLite 17.7, PG 31.3 ms.", fontfamily=MONO, fontsize=6.1, color=MUTED, parse_math=False)
     add_header_footer(fig, "Session Resume Latency: Sublinear Checkpoint-Plus-Tail vs. Linear Replay", "Pi SQLite is also flat (~21 ms) alongside Nanocode SQLite (13.2 ms) & PG (21.6 ms); Codex & Pi JSONL grow linearly", f"Run: {run_dir}", "nanocode 8e5adef2c · nanocode-ts 7243dac · bench 7580def2", "Lower is better · scripts/plot_blog_charts.py")
     fig.savefig(out_dir / "fig1-resume.svg", format="svg")
     plt.close(fig)
@@ -391,7 +391,7 @@ def plot_fig1d(out_dir: Path):
         return pts
 
     arms_cfg = [
-        ("Nanocode DO (cd370a0)", "ts-do-gatelog", GREEN, "o", "-"),
+        ("Nanocode DO (ab844bb)", "ts-do-gatelog", GREEN, "o", "-"),
         ("Pi Durable 1.8.0 (DO)", "pi-do", BLUE, "s", "-"),
         ("Tardigrade 0.61.0 (DO)", "tardigrade-do", AMBER, "^", "-"),
         ("Vercel durable-fx 0.0.18*", "fx-durable", RED, "D", "--"),
@@ -416,7 +416,7 @@ def plot_fig1d(out_dir: Path):
     ax2.text(980, 1.5, "0.31 MB", ha="right", va="bottom", fontsize=6.9, color=GREEN_DARK, fontweight="semibold")
     ax3.text(980, 275, "262 ms (flat\nvia ckpts)", ha="right", va="bottom", fontsize=6.6, color=AMBER)
     ax3.text(980, 98, "85 ms (Pi)", ha="right", va="bottom", fontsize=6.7, color=BLUE)
-    ax3.text(980, 56, "78 ms (NC)", ha="right", va="top", fontsize=6.7, color=GREEN_DARK, fontweight="semibold")
+    ax3.text(980, 14, "32 ms (NC, 19 rows)", ha="right", va="bottom", fontsize=6.7, color=GREEN_DARK, fontweight="semibold")
 
     for ax, ylabel, title, ylim in [
         (ax1, "Mean turn latency (ms)", "A. Mean Turn Time vs. Length", (0, 265)),
@@ -436,7 +436,7 @@ def plot_fig1d(out_dir: Path):
     fn = ("*Vercel durable-fx (libfx 0.0.18, @workflow/world-local 5.1.1) checkpoints full conversation JSON every ~10 turns and enforces a 1,024-turn FX_JOURNAL_TOO_LARGE ceiling (DNF at N=1,000).\n"
           "Tardigrade (tardie 0.61.0, clavia-labs/tardigrade@2b65ce2c6b) writes 78.0 DO SQLite rows/turn (vs. Nanocode 1.02, Pi 148.2); checkpointing keeps cold resume flat (~200–260 ms), while per-turn time grows 25->145 ms.")
     fig.text(0.035, 0.088, fn, fontfamily=MONO, fontsize=6.2, color=MUTED, parse_math=False)
-    add_header_footer(fig, "Separate Comparison: Durable Execution Frameworks on Workload W (10 to 1,000 Turns)", "Head-to-head on the same Linux host (SPEC.md Workload W, 200K auto-compaction): Nanocode DO, Pi 1.8 DO, Tardigrade 0.61 DO, Vercel durable-fx", f"Run: {comp_dir}", "nc-ts cd370a0 · pi 1.8.0 · tardie 0.61.0 (2b65ce2c6b) · libfx 0.0.18", "Lower is better · scripts/plot_blog_charts.py")
+    add_header_footer(fig, "Separate Comparison: Durable Execution Frameworks on Workload W (10 to 1,000 Turns)", "Head-to-head on the same Linux host (SPEC.md Workload W, 200K auto-compaction): Nanocode DO (split-WASM), Pi 1.8 DO, Tardigrade 0.61 DO, Vercel durable-fx", f"Run: {comp_dir}", "nc-ts ab844bb · pi 1.8.0 · tardie 0.61.0 (2b65ce2c6b) · libfx 0.0.18", "Lower is better · scripts/plot_blog_charts.py")
     fig.savefig(out_dir / "fig1d-durable-frameworks.svg", format="svg")
     plt.close(fig)
 
